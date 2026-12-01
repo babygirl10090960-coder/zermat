@@ -8,6 +8,7 @@ window.TIENDA = {
   ciudad: 'Chicago',
   zonas: ['Pilsen', 'La Villita', 'Back of the Yards', 'Brighton Park', 'Gage Park', 'Archer Heights', 'McKinley Park', 'Cicero', 'Berwyn'],
   url: 'https://aromas-que-enamoran.onrender.com/',
+  pagos: 'Zelle o efectivo al entregar',
 
   /* Las fragancias, precios y fotos están en catalogo.js */
   mostrarPrecios: true          // false = esconde los precios y solo dice 'Pedir precio'

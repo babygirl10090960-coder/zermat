@@ -283,7 +283,7 @@ const MENSAJES = [
  {id:'invitar',cat:'Equipo',t:'👭 Invitar a una clienta a vender',x:'¡Hola {nombre}! 😊 Veo que te encantan los productos Zermat, así que te quiero contar algo: tú también puedes comprarlos con descuento y ganar un dinero extra vendiéndolos desde tu casa, en tus tiempos 💕 Empezar cuesta {inscripcion} y yo te enseño todo paso a paso. ¿Te platico más?'},
  {id:'buscar',cat:'Equipo',t:'📣 Buscar vendedoras',x:'💼 ¿Buscas un ingreso extra desde casa? 💼\nEstoy formando mi equipo de ventas de fragancias y cosméticos Zermat 🌸\n✅ Tú pones tus horarios\n✅ Compras con descuento\n✅ Te enseño a vender paso a paso\nInscripción: {inscripcion}\n📲 Escríbeme y te explico sin compromiso 😊'},
  {id:'bienvenida',cat:'Equipo',t:'🎉 Bienvenida a tu nueva integrante',x:'¡Bienvenida al equipo, {nombre}! 🎉💖 Estoy muy feliz de tenerte. Te voy a agregar a nuestro grupo, donde comparto fotos, textos y ofertas que puedes usar. Tu primer reto: regala 5 muestras esta semana. ¡Aquí estoy para ayudarte en todo! 🌸'},
- {id:'v_mio',cat:'Videos',t:'🙋 Respuesta: escribió MÍO en tu video',x:'¡Hola {nombre}! 🌸 Ya te aparté {perfume} del video #{num} 💕 Tu total es {total}. Puedes pagar por {pagos}. Te lo guardo 24 horas; en cuanto pagues te confirmo el día de entrega. ¡Gracias por tu compra!'},
+ {id:'v_mio',cat:'Videos',t:'🙋 Respuesta: escribió MÍO en tu video',x:'¡Hola {nombre}! 🌸 Ya te aparté {perfume} del video #{num} 💕 Tu total es {total}. Puedes pagar por {pagos}. Te lo guardo 24 horas: contéstame cómo vas a pagar y qué día te queda bien para la entrega. ¡Gracias por tu compra!'},
  {id:'v_noCompro',cat:'Videos',t:'💬 Comentó tu video pero no apartó',x:'¡Hola {nombre}! 😊 Vi que te gustó {perfume} de mi video. ¿Quieres que te lleve una muestra gratis para que lo pruebes? Si te gusta, te lo aparto con {anticipo} 💕'},
  {id:'v_aviso',cat:'Videos',t:'📢 Avisar a tus clientas de un video nuevo',x:'¡Hola {nombre}! 🌸 Acabo de subir un video de {perfume}, huele delicioso. Si lo quieres, contéstame MÍO y te lo aparto 💕'},
  {id:'l_muestra',cat:'Leads',t:'🎁 Respuesta: pidió muestra en tu tienda',x:'¡Hola {nombre}! 🌸 Gracias por escribirme desde mi página. Con lo que me contaste ({aromas}) te voy a preparar 2 o 3 muestras que van con tu gusto. ¿Qué día y a qué hora te queda bien que te las lleve en {zona}? 💕'},
@@ -314,7 +314,7 @@ function rellenar(texto, ctx={}){
     inscripcion:a.inscripcion&&('$'+String(a.inscripcion).replace(/^\$/,'')),
     comision:a.comision&&('$'+String(a.comision).replace(/^\$/,'')),
     anticipo:a.anticipo&&('$'+String(a.anticipo).replace(/^\$/,'')),
-    promo:a.promo, zona:a.zona, pagos:a.pagos, descMayoreo:a.descMayoreo&&(String(a.descMayoreo).replace(/%$/,'')+'%'), comisionNeg:a.comisionNeg&&(String(a.comisionNeg).replace(/%$/,'')+'%'), negocio_en:ctx.negocio?' en '+ctx.negocio:'', enlace:a.miWhats?'wa.me/'+telWa(a.miWhats):undefined, ...ctx
+    promo:a.promo, zona:a.zona, pagos:a.pagos||window.TIENDA?.pagos, descMayoreo:a.descMayoreo&&(String(a.descMayoreo).replace(/%$/,'')+'%'), comisionNeg:a.comisionNeg&&(String(a.comisionNeg).replace(/%$/,'')+'%'), negocio_en:ctx.negocio?' en '+ctx.negocio:'', enlace:a.miWhats?'wa.me/'+telWa(a.miWhats):undefined, ...ctx
   };
   return texto.replace(/\{(\w+)\}/g,(m,k)=> (val[k]!==undefined && val[k]!=='' && val[k]!==null) ? val[k] : '['+({miNombre:'tu nombre',miWhats:'tu número',saldo:'cantidad',pagos:'Zelle, Cash App o efectivo'}[k]||k)+']');
 }
@@ -1247,7 +1247,7 @@ function vMas(){
       <label>Costo de inscripción ($) — confírmalo con tu líder</label><input data-a="inscripcion" inputmode="decimal" value="${esc(a.inscripcion)}">
       <label>Descuento de mayoreo para negocios (%)</label><input data-a="descMayoreo" inputmode="decimal" value="${esc(a.descMayoreo||'')}" placeholder="Ej. 20">
       <label>Comisión para negocios a consignación (%)</label><input data-a="comisionNeg" inputmode="decimal" value="${esc(a.comisionNeg||'')}" placeholder="Ej. 20">
-      <label>Cómo te pueden pagar</label><input data-a="pagos" value="${esc(a.pagos||'')}" placeholder="Ej. Zelle, Cash App o efectivo al entregar">
+      <label>Cómo te pueden pagar</label><input data-a="pagos" value="${esc(a.pagos||'')}" placeholder="${esc(window.TIENDA?.pagos||'Ej. Zelle o efectivo al entregar')}">
       <label>Promoción del mes</label><input data-a="promo" value="${esc(a.promo)}" placeholder="Ej. 2x1 en cremas">
       <label>Mi ganancia como distribuidora (%) — cuánto te queda de cada venta</label><input data-a="ganancia" inputmode="decimal" value="${esc(a.ganancia||'')}" placeholder="Ej. 30">
       <p class="muted">Se guarda solo ✔</p>
