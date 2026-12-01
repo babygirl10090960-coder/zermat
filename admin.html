@@ -176,6 +176,7 @@ nav button{border-radius:12px}
   <button data-tab="hoy" class="on"><span class="i">🏠</span>Hoy</button>
   <button data-tab="clientas"><span class="i">💁‍♀️</span>Clientas</button>
   <button data-tab="mensajes"><span class="i">💬</span>Mensajes</button>
+  <button data-tab="videos"><span class="i">🎥</span>Videos</button>
   <button data-tab="negocios"><span class="i">🏪</span>Negocios</button>
   <button data-tab="equipo"><span class="i">👭</span>Equipo</button>
   <button data-tab="mas"><span class="i">✨</span>Más</button>
@@ -204,6 +205,9 @@ nav button{border-radius:12px}
 </script>
 <script src="vendor/qrcode.min.js"></script>
 <script src="negocios-chicago.js"></script>
+<script src="config.js"></script>
+<script src="catalogo.js"></script>
+<script src="perfil.js"></script>
 <script>
 /* ===================== Datos ===================== */
 const KEY = 'misFragancias.v1';
@@ -211,7 +215,7 @@ const hoyISO = () => { const d=new Date(); return new Date(d-d.getTimezoneOffset
 const uid = () => Math.random().toString(36).slice(2,10);
 const defaults = () => ({
   ajustes:{miNombre:'',miWhats:'',pais:'1',desde:'',inscripcion:'',comision:'',anticipo:'',promo:''},
-  clientas:[], equipo:[], perfumes:[], plan:{semana:'',hechos:[]}, seguridad:null, ultimoRespaldo:'', interesadas:[], planRec:null, negocios:[], ayudantes:[], pagosAyud:[]
+  clientas:[], equipo:[], perfumes:[], plan:{semana:'',hechos:[]}, seguridad:null, ultimoRespaldo:'', interesadas:[], planRec:null, negocios:[], ayudantes:[], pagosAyud:[], videos:[]
 });
 const LOCAL = 'Guardado en este aparato';
 let S;
@@ -259,7 +263,7 @@ const fmtFecha = iso => iso ? new Date(iso+'T12:00').toLocaleDateString('es-MX',
 const dinero = n => { const v=Number(n)||0; return '$' + v.toLocaleString('es-MX',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}); };
 
 /* ===================== Mensajes ===================== */
-const CATS = ['Vender','Clientas','Leads','Estados','Mayoreo','Grupos y negocios','Equipo','Reclutar','Fechas'];
+const CATS = ['Vender','Videos','Clientas','Leads','Estados','Mayoreo','Grupos y negocios','Equipo','Reclutar','Fechas'];
 const MENSAJES = [
  {id:'muestra',cat:'Vender',t:'🎁 Al regalar una muestra',x:'¡Hola {nombre}! 🌸 Te traje una muestra de {perfume}, una de mis fragancias favoritas de Zermat. Pruébala unos días y me cuentas qué te parece 😊 Si te gusta, el frasco completo cuesta {precio} y te lo puedo apartar.'},
  {id:'seguimiento',cat:'Vender',t:'💬 Seguimiento de muestra (a los 3 días)',x:'¡Hola {nombre}! ¿Cómo te fue con la muestra de {perfume}? 😊 ¿Te gustó cómo te duró? Esta semana te lo puedo entregar en {dia} y si quieres lo puedes pagar en 2 quincenas 💕'},
@@ -279,6 +283,9 @@ const MENSAJES = [
  {id:'invitar',cat:'Equipo',t:'👭 Invitar a una clienta a vender',x:'¡Hola {nombre}! 😊 Veo que te encantan los productos Zermat, así que te quiero contar algo: tú también puedes comprarlos con descuento y ganar un dinero extra vendiéndolos desde tu casa, en tus tiempos 💕 Empezar cuesta {inscripcion} y yo te enseño todo paso a paso. ¿Te platico más?'},
  {id:'buscar',cat:'Equipo',t:'📣 Buscar vendedoras',x:'💼 ¿Buscas un ingreso extra desde casa? 💼\nEstoy formando mi equipo de ventas de fragancias y cosméticos Zermat 🌸\n✅ Tú pones tus horarios\n✅ Compras con descuento\n✅ Te enseño a vender paso a paso\nInscripción: {inscripcion}\n📲 Escríbeme y te explico sin compromiso 😊'},
  {id:'bienvenida',cat:'Equipo',t:'🎉 Bienvenida a tu nueva integrante',x:'¡Bienvenida al equipo, {nombre}! 🎉💖 Estoy muy feliz de tenerte. Te voy a agregar a nuestro grupo, donde comparto fotos, textos y ofertas que puedes usar. Tu primer reto: regala 5 muestras esta semana. ¡Aquí estoy para ayudarte en todo! 🌸'},
+ {id:'v_mio',cat:'Videos',t:'🙋 Respuesta: escribió MÍO en tu video',x:'¡Hola {nombre}! 🌸 Ya te aparté {perfume} del video #{num} 💕 Tu total es {total}. Puedes pagar por {pagos}. Te lo guardo 24 horas; en cuanto pagues te confirmo el día de entrega. ¡Gracias por tu compra!'},
+ {id:'v_noCompro',cat:'Videos',t:'💬 Comentó tu video pero no apartó',x:'¡Hola {nombre}! 😊 Vi que te gustó {perfume} de mi video. ¿Quieres que te lleve una muestra gratis para que lo pruebes? Si te gusta, te lo aparto con {anticipo} 💕'},
+ {id:'v_aviso',cat:'Videos',t:'📢 Avisar a tus clientas de un video nuevo',x:'¡Hola {nombre}! 🌸 Acabo de subir un video de {perfume}, huele delicioso. Si lo quieres, contéstame MÍO y te lo aparto 💕'},
  {id:'l_muestra',cat:'Leads',t:'🎁 Respuesta: pidió muestra en tu tienda',x:'¡Hola {nombre}! 🌸 Gracias por escribirme desde mi página. Con lo que me contaste ({aromas}) te voy a preparar 2 o 3 muestras que van con tu gusto. ¿Qué día y a qué hora te queda bien que te las lleve en {zona}? 💕'},
  {id:'l_pedido',cat:'Leads',t:'🛍️ Respuesta: mandó un pedido de su bolsita',x:'¡Hola {nombre}! 🌸 Gracias por tu pedido: {pedido}. Ya lo estoy revisando. Te confirmo existencias, el precio final con las promociones del mes y el día de entrega en {zona}. ¿Qué día y a qué hora te queda mejor? 💕'},
  {id:'l_producto',cat:'Leads',t:'🛍️ Respuesta: preguntó por un producto',x:'¡Hola! 🌸 Gracias por escribirme. {perfume} este mes está en {precio}. Si quieres te llevo una muestra para que la pruebes primero, y puedes apartarlo con {anticipo} y pagar en quincenas. ¿En qué zona estás? 😊'},
@@ -307,9 +314,9 @@ function rellenar(texto, ctx={}){
     inscripcion:a.inscripcion&&('$'+String(a.inscripcion).replace(/^\$/,'')),
     comision:a.comision&&('$'+String(a.comision).replace(/^\$/,'')),
     anticipo:a.anticipo&&('$'+String(a.anticipo).replace(/^\$/,'')),
-    promo:a.promo, zona:a.zona, descMayoreo:a.descMayoreo&&(String(a.descMayoreo).replace(/%$/,'')+'%'), comisionNeg:a.comisionNeg&&(String(a.comisionNeg).replace(/%$/,'')+'%'), negocio_en:ctx.negocio?' en '+ctx.negocio:'', enlace:a.miWhats?'wa.me/'+telWa(a.miWhats):undefined, ...ctx
+    promo:a.promo, zona:a.zona, pagos:a.pagos, descMayoreo:a.descMayoreo&&(String(a.descMayoreo).replace(/%$/,'')+'%'), comisionNeg:a.comisionNeg&&(String(a.comisionNeg).replace(/%$/,'')+'%'), negocio_en:ctx.negocio?' en '+ctx.negocio:'', enlace:a.miWhats?'wa.me/'+telWa(a.miWhats):undefined, ...ctx
   };
-  return texto.replace(/\{(\w+)\}/g,(m,k)=> (val[k]!==undefined && val[k]!=='' && val[k]!==null) ? val[k] : '['+({miNombre:'tu nombre',miWhats:'tu número',saldo:'cantidad'}[k]||k)+']');
+  return texto.replace(/\{(\w+)\}/g,(m,k)=> (val[k]!==undefined && val[k]!=='' && val[k]!==null) ? val[k] : '['+({miNombre:'tu nombre',miWhats:'tu número',saldo:'cantidad',pagos:'Zelle, Cash App o efectivo'}[k]||k)+']');
 }
 
 /* ===================== Utilidades UI ===================== */
@@ -383,7 +390,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{ tab=b.dataset
 
 function render(){
   $('#saludo').textContent = S.ajustes.miNombre ? `¡Hola, ${S.ajustes.miNombre}! 💕` : 'Tu negocio Zermat desde casa';
-  ({hoy:vHoy,clientas:vClientas,mensajes:vMensajes,negocios:vNegocios,equipo:vEquipo,mas:vMas})[tab]();
+  ({hoy:vHoy,clientas:vClientas,mensajes:vMensajes,videos:vVideos,negocios:vNegocios,equipo:vEquipo,mas:vMas})[tab]();
   preparar($('#app'));
 }
 
@@ -591,6 +598,196 @@ function vMensajes(){
     <div class="chips">${CATS.map(c=>`<button class="small ${c===catSel?'':'sec'}" onclick="catSel='${c}';vMensajes()">${c}</button>`).join('')}</div>
     <div class="lista">${MENSAJES.filter(m=>m.cat===catSel).map(m=>`<div class="card"><h3>${esc(m.t)}</h3><div class="msg">${esc(rellenar(m.x))}</div>
       <div class="row"><button class="small" onclick="componer('${m.id}')">✏️ Usar</button><button class="small sec" onclick="copiar(${esc(JSON.stringify(rellenar(m.x)))})">📋 Copiar</button></div></div>`).join('')}</div>`;
+}
+
+/* ---------- VIDEOS: guion, calendario, enlace por video y apartados "MÍO" ---------- */
+const CAT = window.CATALOGO || [], PF = window.PERFIL || {FAM:{},TEMP:{}};
+const prodV = id => CAT.find(p=>p.id===id);
+const vid = id => (S.videos||[]).find(v=>v.id===id);
+const ESTILOS = {
+  producto:{t:'🌸 Un perfume', d:'Enseñas un perfume: a qué huele y para quién es.'},
+  personalidad:{t:'✨ Según tu personalidad', d:'"Si eres de las que…, este es tu perfume." La gente se identifica y comenta.'},
+  regalo:{t:'🎁 Para regalar', d:'Un perfume que nunca falla para regalar. Muy bueno antes de fechas especiales.'},
+  temporada:{t:'❄️☀️ Para esta temporada', d:'El perfume ideal para el clima de ahorita.'}
+};
+const RASGO = {dulce:'te encanta consentirte',floral:'eres romántica y detallista',frutal:'siempre traes buena vibra',citrico:'eres pura energía',acuatico:'te gusta sentirte fresca y ligera',aromatico:'eres tranquila y natural',amaderado:'tienes carácter y elegancia',oriental:'te gusta dejar huella'};
+const RASGO_H = {dulce:'te gusta consentirte',floral:'eres detallista',frutal:'siempre traes buena vibra',citrico:'eres pura energía',acuatico:'te gusta sentirte fresco',aromatico:'eres tranquilo y natural',amaderado:'tienes carácter y elegancia',oriental:'te gusta dejar huella'};
+const famTopV = p => Object.keys(p.fam||{}).sort((a,b)=>p.fam[b]-p.fam[a]);
+const famNom = k => (PF.FAM[k]?.nombre||k).toLowerCase();
+const cosenoV = (a,b) => { let s=0,na=0,nb=0; for(const k in a){ s+=a[k]*(b[k]||0); na+=a[k]*a[k]; } for(const k in b) nb+=b[k]*b[k]; return s/Math.sqrt(na*nb||1); };
+function temporadaHoy(){ const m=new Date().getMonth()+1; return m>=11||m<=3 ? 'invierno' : m>=5&&m<=9 ? 'verano' : ''; }
+function ocasionHoy(){ const m=new Date().getMonth()+1, d=new Date().getDate();
+  return m===12||(m===11&&d>=15) ? 'esta Navidad' : m===2&&d<=14||m===1&&d>=20 ? 'este 14 de febrero' : m===5&&d<=10||m===4&&d>=20 ? 'a mamá este 10 de mayo' : m===6&&d<=21 ? 'a papá' : ''; }
+function enlaceVideo(v){ return (window.TIENDA?.url||location.origin+'/')+'?p='+encodeURIComponent(v.pid)+'&src=v'+v.num; }
+function guionVideo(v){
+  const p=prodV(v.pid); if(!p) return {dices:'',texto:''};
+  const fams=famTopV(p), f1=famNom(fams[0]), f2=fams[1]?famNom(fams[1]):'';
+  const hombre=p.para==='caballero', precio=p.precio?dinero(p.precio):'[precio]';
+  const temp=temporadaHoy(), oc=ocasionHoy();
+  const gancho = {
+    producto:`¿Buscas un perfume ${f2?f1+' y '+f2:f1} que te dure todo el día? Mira este.`,
+    personalidad:`Si ${hombre?'eres de los que':'eres de las que'} ${(hombre?RASGO_H:RASGO)[fams[0]]||'sabe lo que quiere'}, este es tu perfume.`,
+    regalo:`¿No sabes qué regalar${oc?' '+oc:''}? Este perfume nunca falla.`,
+    temporada: temp==='invierno'?'Ya llegó el frío, y este es el perfume perfecto para estos días.':temp==='verano'?'Con este calor necesitas un perfume fresco, y este es mi favorito.':'Este es el perfume que más estoy usando esta temporada.'
+  }[v.estilo||'producto'];
+  const uso = ({1:'para el diario, la oficina o el trabajo',2:'para el diario y para salir',3:'para la noche y ocasiones especiales'})[p.int]||'para el diario';
+  const dura = p.tipo==='EDP' ? 'Es Eau de Parfum, o sea que dura más en la piel.' : 'Es Eau de Toilette: más ligerito, rico para todos los días.';
+  const para = hombre?'Es para caballero':p.para==='todos'?'Lo puede usar él o ella':'Es para dama';
+  const dices =
+`🎬 INICIO (los primeros 3 segundos)
+"${gancho}"
+(Enseña el frasco cerca de la cámara.)
+
+🌸 EL AROMA
+"Se llama ${p.nombre}, de Zermat. Huele a ${p.notas.toLowerCase()}."
+(Échatelo en la muñeca frente a la cámara y huélelo.)
+
+💕 PARA QUIÉN
+"${para}, ideal ${uso}. ${dura}"
+${v.estilo==='regalo'?'"Y llega listo para regalar: yo te lo envuelvo."\n':''}
+📲 EL CIERRE
+"Cuesta ${precio}. Escríbeme MÍO ${v.num} y te lo aparto, o pídeme tu muestra gratis. El enlace está en la descripción."
+
+💡 Graba de 30 a 45 segundos, con luz de ventana y el celular parado.`;
+  const tags = ['#perfume','#zermat','#chicago',(hombre?'#perfumeshombre':p.para==='todos'?'#perfumesunisex':'#perfumesmujer'), v.estilo==='regalo'?'#regalo':'#aromas'].join(' ');
+  const texto =
+`🌸 #${v.num} · ${p.nombre} 🌸
+${gancho}
+Huele a: ${p.notas}
+${para} · ${p.tipo}
+💲 ${precio}
+💬 Comenta MÍO ${v.num} y te lo aparto
+🎁 O pídeme tu muestra gratis
+🛍️ Pídelo aquí: ${enlaceVideo(v)}
+${tags}`;
+  return {dices, texto};
+}
+/* Lo que vendió cada video: apartados (ventas con video) y mensajes de la tienda con "Origen: vN" */
+function statsVideo(v){
+  let n=0, total=0, web=0; const re=new RegExp('Origen: v'+v.num+'(?!\\d)');
+  S.clientas.forEach(c=>{ c.compras.forEach(p=>{ if(p.video===v.num){ n++; total+=Number(p.precio)||0; } }); if(re.test(c.notas||'')) web++; });
+  return {n,total,web};
+}
+function sigNum(){ return (S.videos||[]).reduce((m,v)=>Math.max(m,v.num),0)+1; }
+function tarjetaVideo(v, mejor){
+  const p=prodV(v.pid), st=statsVideo(v);
+  if(!p) return '';
+  return `<div class="card">
+    <div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:12px">
+      <img src="img/productos/${p.id}.webp" alt="" width="64" height="64" style="border-radius:12px;background:#fff;border:1px solid var(--line);object-fit:contain;flex:none">
+      <div style="min-width:0;flex:1"><h3 style="margin:0">#${v.num} · ${esc(p.nombre)}</h3>
+        <div class="muted">${ESTILOS[v.estilo||'producto'].t} · ${v.subido?'subido el '+fmtFecha(v.subido):'grabar el '+fmtFecha(v.fecha)}</div>
+        <div style="margin-top:4px">${v.subido?`<span class="pill ${st.n?'ok':''}">🙋 ${st.n} apartado${st.n===1?'':'s'}${st.total?' · '+dinero(st.total):''}</span>${st.web?`<span class="pill">📥 ${st.web} por la tienda</span>`:''}${mejor?'<span class="pill warn">🏆 El que más vende</span>':''}`:(v.fecha<hoyISO()?'<span class="pill warn">Atrasado</span>':v.fecha===hoyISO()?'<span class="pill warn">Hoy</span>':'')}</div>
+      </div></div>
+    <div class="row" style="margin-top:10px">
+      <button class="small ${v.subido?'sec':''}" onclick="verGuion('${v.id}')">📝 Guion</button>
+      <button class="small sec" onclick="copiar(enlaceVideo(vid('${v.id}')))">🔗 Enlace</button>
+      ${v.subido?`<button class="small" onclick="formMio('${v.id}')">🙋 Dijeron MÍO</button>`:`<button class="small sec" onclick="subido('${v.id}')">✅ Ya lo subí</button>`}
+      <button class="small danger" aria-label="Borrar video ${v.num}" onclick="borrarVideo('${v.id}')">✕</button>
+    </div></div>`;
+}
+function vVideos(){
+  S.videos ||= [];
+  const porGrabar=S.videos.filter(v=>!v.subido).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const subidos=S.videos.filter(v=>v.subido).sort((a,b)=>b.subido.localeCompare(a.subido)||b.num-a.num);
+  const stats=subidos.map(v=>({v,t:statsVideo(v)}));
+  const top=stats.filter(x=>x.t.n).sort((a,b)=>b.t.total-a.t.total||b.t.n-a.t.n)[0];
+  const totN=stats.reduce((s,x)=>s+x.t.n,0), totD=stats.reduce((s,x)=>s+x.t.total,0);
+  $('#app').innerHTML = `
+    <div class="card" style="border-color:var(--brand)">
+      <h3 style="margin-top:0">🎥 Vende con videos</h3>
+      <p class="muted" style="margin:4px 0 10px">Graba varios en un día y súbelos uno por día. Cada video tiene un número: la gente escribe <b>MÍO</b> y el número, y tú lo apartas aquí.</p>
+      <div class="row"><button onclick="armarSemana()">📅 Armar mi semana</button><button class="sec" onclick="formVideo()">+ Un video</button></div>
+    </div>
+    ${subidos.length?`<div class="row" style="margin-bottom:4px"><span class="pill">🎬 ${subidos.length} subido${subidos.length===1?'':'s'}</span><span class="pill ${totN?'ok':''}">🙋 ${totN} apartado${totN===1?'':'s'} · ${dinero(totD)}</span></div>`:''}
+    <h2>📋 Por grabar (${porGrabar.length})</h2>
+    <div class="lista">${porGrabar.length?porGrabar.map(v=>tarjetaVideo(v)).join(''):'<div class="card empty">No tienes videos pendientes. Toca <b>📅 Armar mi semana</b> y te propongo 5.</div>'}</div>
+    ${subidos.length?`<h2>✅ Ya subidos</h2><div class="lista">${subidos.map(v=>tarjetaVideo(v, top&&top.v===v)).join('')}</div>`:''}
+    <details class="card" style="margin-top:16px"><summary><b>💡 Cómo hacer que tus videos vendan</b></summary>
+      <ul style="padding-left:18px;margin:10px 0 0">
+        <li>Lo más importante son los primeros 3 segundos: empieza con la pregunta del guion, no con "hola".</li>
+        <li>Siempre di el número del video y "escríbeme MÍO".</li>
+        <li>Pon el enlace del video en la descripción o en el primer comentario.</li>
+        <li>Compártelo en grupos de Facebook de Chicago y en tu estado de WhatsApp el mismo día.</li>
+        <li>Contesta todos los comentarios esa misma hora: así Facebook lo enseña a más gente.</li>
+        <li>Cada semana mira cuál vendió más (🏆) y haz otro video parecido.</li>
+      </ul></details>`;
+}
+function opcionesProd(sel){
+  const g={dama:'Para dama',caballero:'Para caballero',todos:'Para todos'};
+  return Object.keys(g).map(k=>`<optgroup label="${g[k]}">${CAT.filter(p=>p.para===k).map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.nombre)}${p.precio?' · '+dinero(p.precio):''}</option>`).join('')}</optgroup>`).join('');
+}
+function formVideo(){
+  abrir(`<h3>🎥 Nuevo video #${sigNum()}</h3>
+    <label>¿Qué perfume?</label><select id="vP">${opcionesProd()}</select>
+    <label>¿Qué tipo de video?</label><select id="vE">${Object.entries(ESTILOS).map(([k,e])=>`<option value="${k}">${e.t}</option>`).join('')}</select>
+    <p class="muted" id="vEd">${ESTILOS.producto.d}</p>
+    <label>¿Qué día lo grabas o lo subes?</label><input id="vF" type="date" value="${hoyISO()}">
+    <div class="dlg-actions"><button onclick="guardarVideo()">Guardar y ver guion</button><button class="sec" onclick="cerrar()">Cancelar</button></div>`);
+  $('#vE').onchange=()=>{ $('#vEd').textContent=ESTILOS[$('#vE').value].d; };
+}
+function guardarVideo(){
+  const v={id:uid(),num:sigNum(),pid:$('#vP').value,estilo:$('#vE').value,fecha:$('#vF').value||hoyISO(),subido:''};
+  S.videos ||= []; S.videos.push(v); guardar(); cerrar(); render(); setTimeout(()=>verGuion(v.id),200);
+}
+/* Propone 5 videos: perfumes de temporada que no hayas usado en 30 días, con tipos de video variados */
+function armarSemana(){
+  S.videos ||= [];
+  const temp=temporadaHoy(), usados=new Set(S.videos.filter(v=>dias(v.subido||v.fecha)<30).map(v=>v.pid));
+  const puntos=p=>(temp&&PF.TEMP[temp]?cosenoV(PF.TEMP[temp],p.fam):0)+(p.int===2?.1:0)+Math.random()*.25;
+  const cand=CAT.filter(p=>!usados.has(p.id)).map(p=>({p,s:puntos(p)})).sort((a,b)=>b.s-a.s).map(x=>x.p);
+  const elegidos=[]; const dama=cand.filter(p=>p.para!=='caballero'), cab=cand.filter(p=>p.para!=='dama');
+  [dama[0],dama[1],cab.find(p=>p.para==='caballero')||cab[0],dama[2],dama[3]].forEach(p=>{ if(p&&!elegidos.includes(p)) elegidos.push(p); });
+  cand.forEach(p=>{ if(elegidos.length<5&&!elegidos.includes(p)) elegidos.push(p); });
+  const estilos=['producto','personalidad',ocasionHoy()?'regalo':'temporada','temporada','personalidad'];
+  const ult=S.videos.filter(v=>!v.subido).map(v=>v.fecha).sort().pop();
+  const base=new Date((ult&&ult>=hoyISO()?ult:hoyISO())+'T12:00'); if(ult&&ult>=hoyISO()) base.setDate(base.getDate()+1);
+  let num=sigNum();
+  elegidos.slice(0,5).forEach((p,i)=>{ const d=new Date(base); d.setDate(d.getDate()+i);
+    S.videos.push({id:uid(),num:num++,pid:p.id,estilo:estilos[i],fecha:d.toISOString().slice(0,10),subido:''}); });
+  guardar(); render(); toast('📅 Te armé 5 videos, uno por día');
+}
+function verGuion(id){
+  const v=vid(id), p=prodV(v.pid), g=guionVideo(v);
+  abrir(`<h3>📝 Video #${v.num} · ${esc(p.nombre)}</h3>
+    <p class="muted">Lo que dices en el video. Léelo una vez y dilo con tus palabras.</p>
+    <div class="msg" style="white-space:pre-wrap">${esc(g.dices)}</div>
+    <h3 style="margin-top:16px">✍️ Texto para publicar</h3>
+    <p class="muted">Pégalo en la descripción del video. Ya trae tu enlace.</p>
+    <textarea id="gTxt" style="min-height:190px">${esc(g.texto)}</textarea>
+    <div class="dlg-actions">
+      <button onclick="copiar(document.getElementById('gTxt').value)">📋 Copiar texto</button>
+      <button class="sec" onclick="copiar(enlaceVideo(vid('${v.id}')))">🔗 Copiar enlace</button>
+      <button class="sec" onclick="cerrar()">Cerrar</button>
+    </div>`);
+}
+function subido(id){ const v=vid(id); v.subido=hoyISO(); guardar(); render(); toast('¡Bien! Ahora contesta los comentarios 💬'); }
+function borrarVideo(id){ confirmar('Se borrará este video de tu lista. Las ventas que ya anotaste se quedan en Clientas.', ()=>{ S.videos=S.videos.filter(v=>v.id!==id); guardar(); render(); }); }
+function formMio(id){
+  const v=vid(id), p=prodV(v.pid);
+  abrir(`<h3>🙋 Alguien dijo MÍO ${v.num}</h3><p class="muted">${esc(p.nombre)}. Se guarda como venta pendiente de pago en Clientas y te preparo su mensaje.</p>
+    <datalist id="dlCli">${S.clientas.map(c=>`<option value="${esc(c.nombre)}">`).join('')}</datalist>
+    <label>Nombre (como sale en Facebook o WhatsApp)</label><input id="mN" list="dlCli" autocomplete="off">
+    <label>Teléfono / WhatsApp (si lo tienes)</label><input id="mT" type="tel">
+    <div class="row" style="flex-wrap:nowrap;gap:10px"><div style="flex:1"><label>Cuántos</label><input id="mC" type="number" inputmode="numeric" value="1" min="1" max="20"></div>
+    <div style="flex:1"><label>Precio de cada uno</label><input id="mP" type="number" inputmode="decimal" value="${p.precio||''}"></div></div>
+    <label>¿Ya te pagó algo?</label><input id="mA" type="number" inputmode="decimal" value="0">
+    ${(S.ayudantes||[]).length?`<label>¿Te ayudó alguien?</label><select id="mY"><option value="">Nadie</option>${S.ayudantes.map(a=>`<option value="${a.id}">${esc(a.nombre)} · ${a.pct}%</option>`).join('')}</select>`:''}
+    <div class="dlg-actions"><button onclick="guardarMio('${v.id}')">Apartar y mandar mensaje</button><button class="sec" onclick="cerrar()">Cancelar</button></div>`);
+  $('#mN').oninput=()=>{ const c=S.clientas.find(x=>x.nombre.toLowerCase()===$('#mN').value.trim().toLowerCase()); if(c&&c.tel&&!$('#mT').value) $('#mT').value=c.tel; };
+  setTimeout(()=>$('#mN')?.focus(),50);
+}
+function guardarMio(id){
+  const v=vid(id), p=prodV(v.pid), nombre=$('#mN').value.trim(), tel=$('#mT').value.trim();
+  const cant=Math.max(1,Math.min(20,Number($('#mC').value)||1)), pu=Number($('#mP').value)||0, total=Math.round(cant*pu*100)/100;
+  if(!nombre){ toast('Escribe su nombre'); return; } if(!pu){ toast('Pon el precio'); return; }
+  let c=S.clientas.find(x=>x.nombre.toLowerCase()===nombre.toLowerCase());
+  if(!c){ c={id:uid(),nombre,tel,notas:'Llegó por el video #'+v.num,compras:[],muestras:[]}; S.clientas.push(c); } else if(tel&&!c.tel) c.tel=tel;
+  const perfume=(cant>1?cant+' × ':'')+p.nombre;
+  const nv={id:uid(),perfume,precio:total,abonado:Math.min(total,Number($('#mA').value)||0),fecha:hoyISO(),video:v.num};
+  const ay=$('#mY')?.value; if(ay&&ayu(ay)){ nv.ayudante=ay; nv.pct=ayu(ay).pct; }
+  c.compras.push(nv); guardar(); cerrar(); render(); toast('¡Apartado! 🙋');
+  setTimeout(()=>componer('v_mio',{nombre:c.nombre.split(' ')[0],perfume,num:v.num,total:dinero(total)},c.tel),300);
 }
 
 /* ---------- EQUIPO ---------- */
@@ -1050,6 +1247,7 @@ function vMas(){
       <label>Costo de inscripción ($) — confírmalo con tu líder</label><input data-a="inscripcion" inputmode="decimal" value="${esc(a.inscripcion)}">
       <label>Descuento de mayoreo para negocios (%)</label><input data-a="descMayoreo" inputmode="decimal" value="${esc(a.descMayoreo||'')}" placeholder="Ej. 20">
       <label>Comisión para negocios a consignación (%)</label><input data-a="comisionNeg" inputmode="decimal" value="${esc(a.comisionNeg||'')}" placeholder="Ej. 20">
+      <label>Cómo te pueden pagar</label><input data-a="pagos" value="${esc(a.pagos||'')}" placeholder="Ej. Zelle, Cash App o efectivo al entregar">
       <label>Promoción del mes</label><input data-a="promo" value="${esc(a.promo)}" placeholder="Ej. 2x1 en cremas">
       <label>Mi ganancia como distribuidora (%) — cuánto te queda de cada venta</label><input data-a="ganancia" inputmode="decimal" value="${esc(a.ganancia||'')}" placeholder="Ej. 30">
       <p class="muted">Se guarda solo ✔</p>

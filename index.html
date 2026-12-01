@@ -307,6 +307,14 @@ body.con-bolsa footer{padding-bottom:110px}
 .b-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
 .b-head h2{font-size:1.4rem;margin:0}
 .b-head button{border:0;background:var(--blush);color:var(--wine);width:40px;height:40px;border-radius:50%;font-size:1.05rem;cursor:pointer}
+/* Producto del video (enlace ?p=) */
+#dVideo{border:0;padding:0;border-radius:22px;width:min(400px,calc(100% - 32px));max-height:calc(100% - 32px);background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#dVideo::backdrop{background:rgba(42,15,34,.5)}
+#dVideo .v-cuerpo{padding:14px 18px 20px}
+#dVideo .prod{box-shadow:none;transform:none}
+#dVideo .prod .arte{aspect-ratio:auto;height:min(240px,32vh)}
+#dVideo .prod .arte img{transform:none;width:100%;height:100%}
+#dVideo .v-mas{display:block;text-align:center;margin-top:12px;color:var(--wine);font-weight:600}
 #bolsaCuerpo{padding:16px 20px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto}
 .b-items{list-style:none;margin:0;padding:0}
 .b-items li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -511,6 +519,7 @@ body.con-bolsa footer{padding-bottom:110px}
 
 <div class="barra-bolsa" id="barraBolsa" hidden><span class="b-txt"></span><button type="button" class="btn btn-rose" data-abrir-bolsa>Ver mi bolsita</button></div>
 <div class="aviso-bolsa" id="avisoBolsa" role="status" hidden><span></span><button type="button" data-abrir-bolsa>Ver bolsita</button></div>
+<dialog id="dVideo" aria-labelledby="tVideo"><div class="b-head"><h2 id="tVideo">🎥 La del video</h2><button type="button" data-cerrar-video aria-label="Cerrar">✕</button></div><div class="v-cuerpo" id="videoCuerpo"></div></dialog>
 <dialog id="dBolsa" aria-labelledby="tBolsa"><div class="b-head"><h2 id="tBolsa">🛍️ Mi bolsita</h2><button type="button" data-cerrar-bolsa aria-label="Cerrar">✕</button></div><div id="bolsaCuerpo"></div></dialog>
 
 <a class="flotante" data-wa="Hola Araceli 🌸 Vi tu página y quiero información." href="https://wa.me/17738271587" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></a>
@@ -649,7 +658,8 @@ body.con-bolsa footer{padding-bottom:110px}
   }
   function abrirBolsa(){ pintarBolsa(); const d = $('#dBolsa'); if (!d.open) d.showModal(); }
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-add],[data-ver-bolsa],[data-abrir-bolsa],[data-mas],[data-menos],[data-quitar],[data-add-sug],[data-add-duo],[data-cerrar-bolsa]'); if (!t) return;
+    const t = e.target.closest('[data-add],[data-ver-bolsa],[data-abrir-bolsa],[data-mas],[data-menos],[data-quitar],[data-add-sug],[data-add-duo],[data-cerrar-bolsa],[data-cerrar-video]'); if (!t) return;
+    const dv = $('#dVideo'); if (dv.open && dv.contains(t)) dv.close();
     if (t.dataset.add){ agregar(t.dataset.add); }
     else if ('verBolsa' in t.dataset || 'abrirBolsa' in t.dataset){ abrirBolsa(); }
     else if (t.dataset.mas){ bolsa[t.dataset.mas] = Math.min(10, bolsa[t.dataset.mas] + 1); guardarBolsa(); pintarBolsa(); }
@@ -660,6 +670,7 @@ body.con-bolsa footer{padding-bottom:110px}
     else if ('cerrarBolsa' in t.dataset){ $('#dBolsa').close(); }
   });
   $('#dBolsa').addEventListener('click', e => { if (e.target.id === 'dBolsa') e.target.close(); });
+  $('#dVideo').addEventListener('click', e => { if (e.target.id === 'dVideo') e.target.close(); });
   pintarContador();
 
 
@@ -696,6 +707,12 @@ body.con-bolsa footer{padding-bottom:110px}
   $$('[data-f]').forEach(b => b.onclick = () => { $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); filtro.para = b.dataset.f; pintar(); });
   $$('[data-fam]').forEach(b => b.onclick = () => { $$('[data-fam]').forEach(x => x.setAttribute('aria-pressed', x === b)); filtro.fam = b.dataset.fam; pintar(); });
   pintar();
+  /* Enlace de un video (?p=producto): muestra esa fragancia primero para pedirla en un toque */
+  const pVideo = porId[(params.get('p') || '').replace(/[^\w-]/g, '')];
+  if (pVideo){
+    $('#videoCuerpo').innerHTML = tarjeta(pVideo) + '<a class="v-mas" href="#fragancias" data-cerrar-video>Ver todas las fragancias →</a>';
+    $('#dVideo').showModal();
+  }
   if (T.mostrarPrecios !== false) $('#preciosNota').textContent = 'Precios de lista de Zermat USA, sin promociones. Pueden cambiar con cada catálogo: pregúntame por las ofertas del mes.';
 
   /* ── Guía de temporadas: las 3 fragancias que mejor van con cada clima ── */
