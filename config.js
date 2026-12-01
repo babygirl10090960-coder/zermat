@@ -5,6 +5,7 @@ window.TIENDA = {
   whatsapp: '7738271587',        // sin espacios ni guiones
   pais: '1',                      // 1 = EE. UU.
   telefonoVisible: '(773) 827-1587',
+  correo: 'aromasquetenamoran@gmail.com',
   ciudad: 'Chicago',
   zonas: ['Pilsen', 'La Villita', 'Back of the Yards', 'Brighton Park', 'Gage Park', 'Archer Heights', 'McKinley Park', 'Cicero', 'Berwyn'],
   url: 'https://aromas-que-enamoran.onrender.com/',

@@ -29,6 +29,7 @@
   "description": "Distribuidora independiente de perfumes y cosméticos Zermat. Entregas en Chicago.",
   "url": "https://aromas-que-enamoran.onrender.com/",
   "telephone": "+1-773-827-1587",
+  "email": "aromasquetenamoran@gmail.com",
   "image": "https://aromas-que-enamoran.onrender.com/img/og.jpg",
   "priceRange": "$$",
   "areaServed": ["Pilsen, Chicago", "Little Village, Chicago", "Back of the Yards, Chicago", "Brighton Park, Chicago", "Cicero, IL", "Berwyn, IL"],
@@ -512,7 +513,7 @@ body.con-bolsa footer{padding-bottom:110px}
 
 <footer>
   <div class="wrap">
-    <div><b style="font-family:var(--display);font-size:1.2rem" id="marcaPie">Aromas que Enamoran con Araceli Urquiza</b><br>WhatsApp: <a id="telPie" data-wa="Hola Araceli 🌸" href="https://wa.me/17738271587" target="_blank" rel="noopener">(773) 827-1587</a></div>
+    <div><b style="font-family:var(--display);font-size:1.2rem" id="marcaPie">Aromas que Enamoran con Araceli Urquiza</b><br>WhatsApp: <a id="telPie" data-wa="Hola Araceli 🌸" href="https://wa.me/17738271587" target="_blank" rel="noopener">(773) 827-1587</a><br>Correo: <a id="correoPie" href="mailto:aromasquetenamoran@gmail.com">aromasquetenamoran@gmail.com</a></div>
     <p class="legal">Distribuidora independiente Zermat. Zermat es una marca de su respectivo dueño; esta no es la página oficial de Zermat. Precios y promociones según el catálogo vigente. · <a href="privacidad.html">Aviso de privacidad y términos</a> · <a href="admin.html" rel="nofollow">Panel</a></p>
   </div>
 </footer>
@@ -677,6 +678,7 @@ body.con-bolsa footer{padding-bottom:110px}
   $$('[data-wa]').forEach(a => a.href = wa(a.dataset.wa));
   $('#marca').innerHTML = esc(T.marca) + '<small>' + esc(T.firma || '') + '</small>'; $('#marcaPie').textContent = (T.marca + ' ' + (T.firma || '')).trim();
   $('#telPie').textContent = T.telefonoVisible;
+  if (T.correo){ const c = $('#correoPie'); c.textContent = T.correo; c.href = 'mailto:' + T.correo; }
   const opcZonas = T.zonas.map(z => `<option>${esc(z)}</option>`).join('') + '<option>Otra zona de Chicago</option>';
   $('#nZona').innerHTML = opcZonas;
   $('#zonas').innerHTML = T.zonas.map(z => `<span>${esc(z)}</span>`).join('');
