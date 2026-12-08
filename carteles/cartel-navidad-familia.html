@@ -8,36 +8,39 @@
 <link rel="stylesheet" href="carteles.css">
 <style>
 @page{size:8.5in 11in;margin:0}
-.hoja{width:8.5in;height:11in;color:#fff;text-align:center;padding:.5in .55in .45in;display:flex;flex-direction:column;align-items:center;
+.hoja{width:8.5in;height:11in;color:#fff;text-align:center;padding:1.2in .55in .5in;display:flex;flex-direction:column;align-items:center;
   background:radial-gradient(6in 4.5in at 50% 50%, rgba(40,120,80,.55), transparent 70%),
              radial-gradient(3in 2.5in at 0% 0%, rgba(212,168,90,.25), transparent 70%),
              linear-gradient(180deg,#0f3a28 0%,#0a2a1d 60%,#071f15 100%)}
 .hoja::before{content:"";position:absolute;inset:.22in;border:2px solid rgba(241,208,143,.75);border-radius:.25in;pointer-events:none}
 .hoja::after{content:"";position:absolute;inset:.3in;border:1px solid rgba(241,208,143,.35);border-radius:.2in;pointer-events:none}
 .top{font-size:.16in;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);font-weight:600;margin-top:.05in}
-h1{font-size:.82in;margin-top:.16in;line-height:.95}
-h1 em{display:block;font-style:italic;font-weight:600;font-size:.98in;background:linear-gradient(100deg,#fbe3a8,#e3b65f 50%,#fbe3a8);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1in .06in}
+h1{font-size:.7in;margin-top:.06in;line-height:.95}
+h1 em{display:block;font-style:italic;font-weight:600;font-size:.82in;background:linear-gradient(100deg,#fbe3a8,#e3b65f 50%,#fbe3a8);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1in .06in}
 .sub{font-size:.26in;margin-top:.04in;color:#e4f2ea}
 .sub b{color:#ff8a94}
-.familia{display:grid;grid-template-columns:repeat(4,1fr);gap:.12in;margin-top:.36in;width:100%}
+.familia{display:grid;grid-template-columns:repeat(4,1fr);gap:.12in;margin-top:.24in;width:100%}
 .persona{display:flex;flex-direction:column;align-items:center;gap:.08in}
-.persona .med{width:1.7in;height:1.7in}
+.persona .med{width:1.45in;height:1.45in}
 .persona span{font-weight:800;font-size:.21in;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-2);line-height:1.1}
 .persona small{display:block;font-weight:500;font-size:.14in;letter-spacing:0;text-transform:none;color:#cfe6da;margin-top:.03in}
-.etiqueta{margin-top:.38in;display:inline-flex;align-items:center;gap:.18in;background:#fff8ec;color:#0f3a28;border-radius:.16in .5in .5in .16in;padding:.12in .5in .12in .3in;box-shadow:0 .1in .3in rgba(0,0,0,.35)}
+.etiqueta{margin-top:.22in;display:inline-flex;align-items:center;gap:.18in;background:#fff8ec;color:#0f3a28;border-radius:.16in .5in .5in .16in;padding:.08in .45in .08in .3in;box-shadow:0 .1in .3in rgba(0,0,0,.35)}
 .etiqueta::before{content:"";width:.18in;height:.18in;border-radius:50%;background:#c8283c;box-shadow:0 0 0 .04in var(--gold)}
 .etiqueta p{font-size:.24in;font-weight:600}
-.etiqueta b{font-family:var(--display);font-size:.56in;line-height:1;margin-left:.04in}
-.ventajas{display:flex;gap:.14in;margin:.3in 0 .2in;width:100%}
+.etiqueta b{font-family:var(--display);font-size:.48in;line-height:1;margin-left:.04in}
+.ventajas{display:flex;gap:.14in;margin:.2in 0 .18in;width:100%}
 .ventajas div{flex:1;border:1.5px solid rgba(241,208,143,.55);border-radius:.16in;padding:.11in .08in;font-weight:700;font-size:.19in;line-height:1.2;background:rgba(255,255,255,.05)}
 .ventajas small{display:block;font-weight:500;font-size:.14in;color:#d4ebdf;margin-top:.02in}
-.pie{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 1.75in;gap:.25in;align-items:center;text-align:left;background:#fff8ec;color:#0a2a1d;border-radius:.22in;padding:.2in .26in}
+.pie{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 1.6in;gap:.25in;align-items:center;text-align:left;background:#fff8ec;color:#0a2a1d;border-radius:.22in;padding:.16in .26in}
 .pie .llama{font-size:.19in;font-weight:600;color:#4a6a5a}
-.tel{display:flex;align-items:center;gap:.1in;font-family:var(--display);font-weight:800;font-size:.66in;line-height:1;margin-top:.04in;white-space:nowrap}
+.tel{display:flex;align-items:center;gap:.1in;font-family:var(--display);font-weight:800;font-size:.6in;line-height:1;margin-top:.04in;white-space:nowrap}
 .tel .wa{flex:none;width:.52in;height:.52in;border-radius:50%;background:var(--wa);display:grid;place-items:center}
 .pie .ingles{font-size:.15in;color:#6a8478;font-style:italic;margin-top:.06in}
-.qr{width:1.75in;height:1.75in;border-radius:.16in;padding:.03in;background:#fff;box-shadow:0 0 0 2px #f0d6a0}
-.pie .qrtxt{font-size:.14in;font-weight:700;text-align:center;margin-top:.05in;color:#0f3a28}
+.qr{width:1.6in;height:1.6in;border-radius:.16in;padding:.03in;background:#fff;box-shadow:0 0 0 2px #f0d6a0}
+.pie .qrtxt{font-size:.13in;white-space:nowrap;font-weight:700;text-align:center;margin-top:.05in;color:#0f3a28}
+.picado{position:absolute;left:.32in;right:.32in;top:.31in;width:calc(100% - .64in);height:auto;filter:drop-shadow(0 .03in .04in rgba(0,0,0,.35))}
+.deseo{margin:0 0 .14in;font-family:var(--display);font-style:italic;font-weight:600;font-size:.42in;line-height:1.05;background:linear-gradient(100deg,#fbe3a8,#e3b65f 50%,#fbe3a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.deseo span{display:block;font-family:var(--body);font-style:normal;font-weight:500;font-size:.19in;color:#e4f2ea;-webkit-text-fill-color:#e4f2ea;margin-top:.06in;line-height:1.3}
 .chispa{font-size:.3in;line-height:1}
 .med img.foto{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
 .pie .aqui{font-size:.22in;font-weight:600;color:#0f3a28;margin-top:.08in;line-height:1.25}
@@ -49,9 +52,10 @@ h1 em{display:block;font-style:italic;font-weight:600;font-size:.98in;background
 </head>
 <body>
 <div class="hoja">
-  <span class="chispa" style="left:.7in;top:1.25in">✦</span><span class="chispa" style="left:1.1in;top:1.8in;font-size:.18in">✦</span>
-  <span class="chispa" style="right:.75in;top:1.35in">✦</span><span class="chispa" style="right:1.15in;top:1.95in;font-size:.18in">✦</span>
-  <span class="bola" style="left:.62in;top:3.1in"></span><span class="bola oro" style="right:.62in;top:3.25in"></span>
+  <span class="chispa" style="left:.7in;top:1.6in">✦</span><span class="chispa" style="left:1.1in;top:2.15in;font-size:.18in">✦</span>
+  <span class="chispa" style="right:.75in;top:1.7in">✦</span><span class="chispa" style="right:1.15in;top:2.3in;font-size:.18in">✦</span>
+  <span class="bola" style="left:.62in;top:3.3in"></span><span class="bola oro" style="right:.62in;top:3.45in"></span>
+    <svg class="picado" viewBox="0 0 780 92" aria-hidden="true"><path d="M0 14 Q390.0 26 780 14" stroke="#f1d08f" stroke-width="2.2" fill="none"/><path d="M8.2 14 h62 v58 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 Z" fill="#c8283c"/><g transform="translate(39.2 46)" fill="#0c2e20" opacity=".9"><path d="M0-13 3.8-4.2 13-4 5.8 1.8 8.2 11 0 5.6-8.2 11-5.8 1.8-13-4-3.8-4.2Z"/></g><circle cx="17.2" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/><circle cx="61.2" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/><path d="M78.3 18 h62 v58 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 Z" fill="#2e9b5f"/><g transform="translate(109.3 50)" fill="#0c2e20" opacity=".9"><path d="M0 10C-2 8-11 2.5-11-4-11-8.5-6.5-10.5-3.2-8.4-1.6-7.4-.6-6 0-5 .6-6 1.6-7.4 3.2-8.4 6.5-10.5 11-8.5 11-4 11 2.5 2 8 0 10Z"/></g><circle cx="87.3" cy="72" r="2.6" fill="#0c2e20" opacity=".9"/><circle cx="131.3" cy="72" r="2.6" fill="#0c2e20" opacity=".9"/><path d="M148.5 14 h62 v58 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 Z" fill="#e3b65f"/><g transform="translate(179.5 46)" fill="#0c2e20" opacity=".9"><g><circle r="4"/><circle cx="0" cy="-9" r="4"/><circle cx="0" cy="9" r="4"/><circle cx="-9" cy="0" r="4"/><circle cx="9" cy="0" r="4"/></g></g><circle cx="157.5" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/><circle cx="201.5" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/><path d="M218.7 18 h62 v58 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 Z" fill="#f6b6cd"/><g transform="translate(249.7 50)" fill="#0c2e20" opacity=".9"><path d="M0-13 3.8-4.2 13-4 5.8 1.8 8.2 11 0 5.6-8.2 11-5.8 1.8-13-4-3.8-4.2Z"/></g><circle cx="227.7" cy="72" r="2.6" fill="#0c2e20" opacity=".9"/><circle cx="271.7" cy="72" r="2.6" fill="#0c2e20" opacity=".9"/><path d="M288.8 14 h62 v58 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 Z" fill="#c8283c"/><g transform="translate(319.8 46)" fill="#0c2e20" opacity=".9"><path d="M0 10C-2 8-11 2.5-11-4-11-8.5-6.5-10.5-3.2-8.4-1.6-7.4-.6-6 0-5 .6-6 1.6-7.4 3.2-8.4 6.5-10.5 11-8.5 11-4 11 2.5 2 8 0 10Z"/></g><circle cx="297.8" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/><circle cx="341.8" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/><path d="M359.0 18 h62 v58 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 Z" fill="#2e9b5f"/><g transform="translate(390.0 50)" fill="#0c2e20" opacity=".9"><g><circle r="4"/><circle cx="0" cy="-9" r="4"/><circle cx="0" cy="9" r="4"/><circle cx="-9" cy="0" r="4"/><circle cx="9" cy="0" r="4"/></g></g><circle cx="368.0" cy="72" r="2.6" fill="#0c2e20" opacity=".9"/><circle cx="412.0" cy="72" r="2.6" fill="#0c2e20" opacity=".9"/><path d="M429.2 14 h62 v58 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 Z" fill="#e3b65f"/><g transform="translate(460.2 46)" fill="#0c2e20" opacity=".9"><path d="M0-13 3.8-4.2 13-4 5.8 1.8 8.2 11 0 5.6-8.2 11-5.8 1.8-13-4-3.8-4.2Z"/></g><circle cx="438.2" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/><circle cx="482.2" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/><path d="M499.3 18 h62 v58 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 Z" fill="#f6b6cd"/><g transform="translate(530.3 50)" fill="#0c2e20" opacity=".9"><path d="M0 10C-2 8-11 2.5-11-4-11-8.5-6.5-10.5-3.2-8.4-1.6-7.4-.6-6 0-5 .6-6 1.6-7.4 3.2-8.4 6.5-10.5 11-8.5 11-4 11 2.5 2 8 0 10Z"/></g><circle cx="508.3" cy="72" r="2.6" fill="#0c2e20" opacity=".9"/><circle cx="552.3" cy="72" r="2.6" fill="#0c2e20" opacity=".9"/><path d="M569.5 14 h62 v58 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 Z" fill="#c8283c"/><g transform="translate(600.5 46)" fill="#0c2e20" opacity=".9"><g><circle r="4"/><circle cx="0" cy="-9" r="4"/><circle cx="0" cy="9" r="4"/><circle cx="-9" cy="0" r="4"/><circle cx="9" cy="0" r="4"/></g></g><circle cx="578.5" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/><circle cx="622.5" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/><path d="M639.7 18 h62 v58 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 Z" fill="#2e9b5f"/><g transform="translate(670.7 50)" fill="#0c2e20" opacity=".9"><path d="M0-13 3.8-4.2 13-4 5.8 1.8 8.2 11 0 5.6-8.2 11-5.8 1.8-13-4-3.8-4.2Z"/></g><circle cx="648.7" cy="72" r="2.6" fill="#0c2e20" opacity=".9"/><circle cx="692.7" cy="72" r="2.6" fill="#0c2e20" opacity=".9"/><path d="M709.8 14 h62 v58 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 l-5.17 7 l-5.17 -7 Z" fill="#e3b65f"/><g transform="translate(740.8 46)" fill="#0c2e20" opacity=".9"><path d="M0 10C-2 8-11 2.5-11-4-11-8.5-6.5-10.5-3.2-8.4-1.6-7.4-.6-6 0-5 .6-6 1.6-7.4 3.2-8.4 6.5-10.5 11-8.5 11-4 11 2.5 2 8 0 10Z"/></g><circle cx="718.8" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/><circle cx="762.8" cy="68" r="2.6" fill="#0c2e20" opacity=".9"/></svg>
   <p class="top">Navidad 2026 · Zermat Internacional</p>
   <h1>Un regalo para<em>cada quien</em></h1>
   <p class="sub">Perfumes para <b>toda la familia</b> esta Navidad</p>
@@ -67,6 +71,7 @@ h1 em{display:block;font-style:italic;font-weight:600;font-size:.98in;background
     <div>Muestra gratis<small>para que lo pruebes</small></div>
     <div>Te lo llevo<small>a tu casa</small></div>
   </div>
+  <p class="deseo">¡Feliz Navidad, mi gente!<span>Que en tu casa nunca falten el amor, la familia, la alegría… y un aroma que enamore.</span></p>
   <div class="pie">
     <div>
       <p class="llama">Pregunta aquí mismo</p>
