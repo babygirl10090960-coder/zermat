@@ -355,6 +355,152 @@ body.con-bolsa footer{padding-bottom:110px}
 .g-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .alt .btn.mini{margin-top:8px;padding:7px 12px;font-size:.82rem}
 .duo-acc{margin:10px 0 0}
+
+/* ═══ Diseño 2.0: boutique más pulida ═══ */
+:root{--sombra-s:0 1px 2px rgba(42,15,34,.05),0 6px 20px rgba(91,26,67,.07);--sombra-m:0 2px 6px rgba(42,15,34,.06),0 18px 44px rgba(91,26,67,.13);--r:22px}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2{font-optical-sizing:auto;letter-spacing:-.015em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px}
+.btn{letter-spacing:.005em}
+.btn-rose{background:linear-gradient(135deg,#c25784 0%,var(--rose) 55%,#97365e 100%);box-shadow:0 8px 22px rgba(176,72,112,.32),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-rose:hover{box-shadow:0 12px 28px rgba(176,72,112,.42),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-line{border-color:#e6cfdb}
+.btn-line:hover{border-color:var(--rose-2);background:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
+
+/* Encabezado */
+.top{background:rgba(36,12,29,.86);border-bottom:1px solid rgba(255,255,255,.06)}
+.top nav a{position:relative;padding-block:6px}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.top nav a:hover::after{transform:scaleX(1)}
+
+/* Portada */
+.hero{position:relative;background:
+  radial-gradient(900px 480px at 85% -5%, rgba(176,72,112,.55) 0%, transparent 62%),
+  radial-gradient(700px 420px at -10% 110%, rgba(212,168,90,.16) 0%, transparent 60%),
+  linear-gradient(180deg,#2d0f25 0%,#240b1d 100%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,90,.5),transparent)}
+.hero h1{font-weight:600}
+.hero h1 em{background:linear-gradient(120deg,#f3a9c4,#e48aab 40%,#d4a85a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.trust{gap:10px}
+.trust li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:6px 14px}
+.hero-img{border-radius:32px;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.hero-img::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(36,11,29,.35));z-index:1;pointer-events:none}
+.hero-img .tag{z-index:2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(255,250,252,.9);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+
+/* Franja de confianza */
+.franja{background:#fff;border-bottom:1px solid var(--line)}
+.franja ul{list-style:none;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-block:22px}
+.franja li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:4px 18px;border-left:1px solid var(--line)}
+.franja li:first-child{border-left:0;padding-left:0}
+.franja span{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;background:linear-gradient(135deg,#fdf0f5,#f7e1ea)}
+.franja b{font-size:.98rem;line-height:1.2}
+.franja small{color:var(--muted);font-size:.82rem}
+@media (max-width:900px){.franja ul{grid-template-columns:1fr 1fr;row-gap:16px}.franja li:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:420px){.franja li{padding:2px 8px}.franja span{width:38px;height:38px;font-size:1.1rem}.franja b{font-size:.9rem}.franja small{font-size:.76rem}}
+
+/* Catálogo */
+.filtros button{transition:background .15s,border-color .15s,color .15s}
+.filtros button:hover{border-color:var(--rose-2)}
+.filtros button[aria-pressed="true"]{box-shadow:0 6px 14px rgba(91,26,67,.2)}
+.busca input{box-shadow:var(--sombra-s);padding:14px 20px}
+.grid{gap:22px}
+.prod{border-color:#f1e3ea;box-shadow:var(--sombra-s);border-radius:var(--r)}
+.prod:hover{box-shadow:var(--sombra-m);transform:translateY(-4px)}
+.prod .arte{background:radial-gradient(75% 70% at 50% 45%,#fff 0%,#fdf3f7 62%,#f8e6ee 100%);border-bottom:0}
+.prod .arte img{mix-blend-mode:multiply;transform:scale(1.1)}
+.prod:hover .arte img{transform:scale(1.17)}
+.prod .tipo{background:rgba(255,255,255,.85);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #f1dbe5;letter-spacing:.06em;top:12px;left:12px}
+.prod .info{padding:18px 18px 16px;gap:7px}
+.prod .para{color:var(--rose);font-weight:600;font-size:.72rem;letter-spacing:.14em}
+.prod h3{font-size:1.28rem;font-weight:600}
+.chips span{background:#fdf6f9;border-color:#f3e2ea;color:#5a4250}
+.prod .acc{display:grid;grid-template-columns:1fr;gap:8px;padding-top:12px;border-top:1px dashed #f0dfe7;margin-top:auto}
+.prod .precio{font-size:1.45rem;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.prod .acc .btn{width:100%;padding:12px 14px;font-size:.92rem}
+.prod .muestra{text-align:center;font-size:.85rem;font-weight:600;color:var(--wine);text-decoration:none;padding:4px;border-radius:8px}
+.prod .muestra:hover{text-decoration:underline;text-underline-offset:3px}
+.ver-mas{display:flex;justify-content:center;margin-top:30px}
+.ver-mas .btn{padding:14px 28px;box-shadow:var(--sombra-s)}
+.ver-mas .btn[hidden]{display:none}
+@media (max-width:560px){
+  .grid{gap:12px}
+  .prod .info{padding:12px 12px 12px;gap:5px}
+  .prod h3{font-size:1.04rem}
+  .prod .chips{display:none}
+  .prod .acc{display:grid;flex-direction:initial;padding-top:10px;gap:6px}
+  .prod .precio{font-size:1.2rem}
+  .prod .acc .btn{padding:10px 8px;font-size:.84rem}
+  .prod .muestra{font-size:.78rem;padding:2px}
+}
+
+/* Pasos */
+.pasos{background:linear-gradient(180deg,var(--blush),#fdf4f7)}
+.pasos ol{gap:22px}
+.pasos li{position:relative;padding:30px 26px 26px;box-shadow:var(--sombra-s);border:1px solid #f3e3ea;overflow:hidden}
+.pasos li::before{position:absolute;right:20px;top:12px;font-size:4.6rem;font-weight:700;color:transparent;-webkit-text-stroke:1.5px #efd0dd;margin:0}
+.pasos .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-size:1.45rem;margin-bottom:16px;background:linear-gradient(135deg,#fce6ef,#f6d6e3);box-shadow:inset 0 0 0 1px rgba(176,72,112,.12)}
+
+/* Test */
+.test-caja{border-radius:32px;box-shadow:0 30px 70px rgba(91,26,67,.12),0 0 0 1px rgba(176,72,112,.06);position:relative;overflow:hidden}
+.test-caja::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose-2))}
+.almas-mini span{background:#fdf0f5;border:1px solid #f4dce6}
+.op{border-radius:18px}
+.op[aria-pressed="true"]{box-shadow:0 8px 20px rgba(176,72,112,.15)}
+
+/* Temporadas */
+.temp{border-radius:var(--r);box-shadow:var(--sombra-s);padding:22px}
+.temp li img{mix-blend-mode:multiply;background:transparent}
+.reglas div{border:1px solid #f3dfe8;background:linear-gradient(180deg,#fff,var(--blush))}
+
+/* Mayoreo */
+.mayoreo{background:
+  radial-gradient(700px 380px at 100% 0%, rgba(176,72,112,.35), transparent 60%),
+  linear-gradient(180deg,#2d0f25,#220a1b)}
+.mayoreo .panel{border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.ventajas li{backdrop-filter:blur(4px);transition:background .2s}
+.ventajas li:hover{background:rgba(255,255,255,.11)}
+
+/* Formularios */
+.campo input,.campo select{transition:border-color .15s,box-shadow .15s}
+.campo input:focus,.campo select:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(176,72,112,.14);background:#fff}
+
+/* Vende conmigo */
+.equipo .foto{border-radius:32px;box-shadow:var(--sombra-m)}
+
+/* Preguntas y zonas */
+.faq details{transition:background .2s}
+.faq summary{padding-block:4px}
+.faq summary:hover{color:var(--wine)}
+.zonas span{background:#fff;border:1px solid #f0dae4;box-shadow:var(--sombra-s)}
+
+/* Pie */
+footer{background:linear-gradient(180deg,#2a0d22,#1f0819);padding-block:56px calc(48px + env(safe-area-inset-bottom,0px));position:relative}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,90,.45),transparent)}
+footer .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:20px 48px;align-items:start}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);padding-top:20px;margin:8px 0 0;max-width:none;font-size:.84rem}
+.pie-nav{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:flex-end;padding:6px 0 0}
+.pie-nav a{text-decoration:none;opacity:.85}.pie-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){footer .wrap{grid-template-columns:1fr}.pie-nav{justify-content:flex-start}}
+
+/* Bolsita */
+.barra-bolsa{background:linear-gradient(135deg,#3a1230,#2a0f22);border:1px solid rgba(255,255,255,.1)}
+#dBolsa{box-shadow:-20px 0 60px rgba(42,15,34,.25)}
+.b-items img{mix-blend-mode:multiply;object-fit:contain}
+.flotante{box-shadow:0 10px 26px rgba(19,129,74,.4);transition:transform .2s}
+.flotante:hover{transform:scale(1.06)}
+
+@media (max-width:640px){
+  .filtros.fam,#fragancias .sec-head .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter));padding:4px var(--gutter) 8px;scroll-padding-inline:var(--gutter)}
+  .filtros.fam::-webkit-scrollbar,#fragancias .sec-head .filtros::-webkit-scrollbar{display:none}
+  .filtros.fam button,#fragancias .sec-head .filtros button{flex:none}
+  #fragancias .sec-head{margin-bottom:16px}
+  .filtros.fam{margin-top:0;margin-bottom:12px}
+  .pasos li{display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:20px}
+  .pasos .ic{grid-row:span 2;margin:0}
+  .pasos li::before{font-size:3rem;top:8px;right:14px}
+}
 </style>
 </head>
 <body>
@@ -395,6 +541,15 @@ body.con-bolsa footer{padding-bottom:110px}
     </div>
   </section>
 
+  <div class="franja" aria-label="Por qué comprar conmigo">
+    <ul class="wrap">
+      <li><span aria-hidden="true">🌸</span><b>40 fragancias Zermat</b><small>Dama, caballero y para todos</small></li>
+      <li><span aria-hidden="true">🎁</span><b>Muestra gratis</b><small>Pruébala antes de comprar</small></li>
+      <li><span aria-hidden="true">🚗</span><b>Te lo llevo</b><small>Pilsen, La Villita y el sur</small></li>
+      <li><span aria-hidden="true">💳</span><b>Zelle o efectivo</b><small>O apártalo en quincenas</small></li>
+    </ul>
+  </div>
+
   <section id="fragancias">
     <div class="wrap">
       <div class="sec-head">
@@ -409,6 +564,7 @@ body.con-bolsa footer{padding-bottom:110px}
       <div class="filtros fam" role="group" aria-label="Filtrar por tipo de aroma" id="filtroFam"></div>
       <div class="busca"><input id="qProd" type="search" maxlength="40" aria-label="Buscar fragancia" placeholder="🔎 Busca por nombre o nota: vainilla, rosa, limón…"><p class="cuenta-prod" id="cuentaProd" aria-live="polite"></p></div>
       <div class="grid" id="productos"></div>
+      <div class="ver-mas"><button type="button" class="btn btn-line" id="verMas" hidden></button></div>
       <p class="precios-nota" id="preciosNota"></p>
     </div>
   </section>
@@ -417,9 +573,9 @@ body.con-bolsa footer{padding-bottom:110px}
     <div class="wrap">
       <div class="sec-head"><div><p class="eyebrow">Así de fácil</p><h2 id="t-pasos">Comprar conmigo</h2></div></div>
       <ol>
-        <li><h3>Escríbeme</h3><p>Por WhatsApp. Dime qué aromas te gustan o para quién es el regalo.</p></li>
-        <li><h3>Prueba tu muestra</h3><p>Te llevo una muestra gratis para que la uses unos días.</p></li>
-        <li><h3>Recibe tu perfume</h3><p>Te lo entrego en tu casa o trabajo. Puedes apartarlo y pagar en quincenas.</p></li>
+        <li><span class="ic" aria-hidden="true">💬</span><h3>Escríbeme</h3><p>Por WhatsApp. Dime qué aromas te gustan o para quién es el regalo.</p></li>
+        <li><span class="ic" aria-hidden="true">🌸</span><h3>Prueba tu muestra</h3><p>Te llevo una muestra gratis para que la uses unos días.</p></li>
+        <li><span class="ic" aria-hidden="true">🎀</span><h3>Recibe tu perfume</h3><p>Te lo entrego en tu casa o trabajo. Puedes apartarlo y pagar en quincenas.</p></li>
       </ol>
     </div>
   </section>
@@ -514,6 +670,7 @@ body.con-bolsa footer{padding-bottom:110px}
 <footer>
   <div class="wrap">
     <div><b style="font-family:var(--display);font-size:1.2rem" id="marcaPie">Aromas que Enamoran con Araceli Urquiza</b><br>WhatsApp: <a id="telPie" data-wa="Hola Araceli 🌸" href="https://wa.me/17738271587" target="_blank" rel="noopener">(773) 827-1587</a><br>Correo: <a id="correoPie" href="mailto:aromasquetenamoran@gmail.com">aromasquetenamoran@gmail.com</a></div>
+    <nav class="pie-nav" aria-label="Secciones"><a href="#fragancias">Fragancias</a><a href="#aroma">Test de aroma</a><a href="#temporadas">Temporadas</a><a href="#mayoreo">Mayoreo</a><a href="#equipo">Vende conmigo</a></nav>
     <p class="legal">Distribuidora independiente Zermat. Zermat es una marca de su respectivo dueño; esta no es la página oficial de Zermat. Precios y promociones según el catálogo vigente. · <a href="privacidad.html">Aviso de privacidad y términos</a> · <a href="admin.html" rel="nofollow">Panel</a></p>
   </div>
 </footer>
@@ -693,19 +850,23 @@ body.con-bolsa footer{padding-bottom:110px}
       <span class="para">${etiqueta[p.para]}</span><h3>${esc(p.nombre)}</h3>
       <div class="chips">${famTop(p).map(k => `<span>${P.FAM[k].emoji} ${P.FAM[k].nombre}</span>`).join('')}</div>
       <p class="notas">${esc(p.notas)}</p>
-      ${precio(p) ? `<span class="precio">${precio(p)}</span>` : ''}
-      <div class="acc">${botonAgregar(p)}
-      <a class="btn btn-line" target="_blank" rel="noopener" href="${wa(conOrigen(`Hola Araceli 🌸 ¿Me regalas una muestra de ${p.nombre}?\n\n#LEAD-MUESTRA\nProducto: ${p.nombre}`))}">Muestra gratis</a></div></div></article>`;
+      <div class="acc">${precio(p) ? `<span class="precio">${precio(p)}</span>` : ''}${botonAgregar(p)}
+      <a class="muestra" target="_blank" rel="noopener" href="${wa(conOrigen(`Hola Araceli 🌸 ¿Me regalas una muestra de ${p.nombre}?\n\n#LEAD-MUESTRA\nProducto: ${p.nombre}`))}">🎁 Pide tu muestra gratis</a></div></div></article>`;
   }
   const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const textoBusca = p => norm(p.nombre + ' ' + p.notas + ' ' + Object.keys(p.fam).filter(k => p.fam[k] >= 2).map(k => P.FAM[k].nombre).join(' '));
+  let verTodas = false;
   function pintar(){
     const q = norm(($('#qProd') || {}).value || '').trim();
     const L = C.filter(p => (filtro.para === 'todas' || p.para === filtro.para) && (!filtro.fam || (p.fam[filtro.fam] || 0) >= 2) && (!q || q.split(/\s+/).every(w => textoBusca(p).includes(w))));
     $('#cuentaProd').textContent = q || filtro.fam || filtro.para !== 'todas' ? (L.length === 1 ? '1 fragancia' : L.length + ' fragancias') : '';
-    $('#productos').innerHTML = L.length ? L.map(tarjeta).join('') : '<p style="color:var(--muted)">No encontré fragancias con eso. Prueba otra palabra u otro tipo de aroma, o haz el <a href="#aroma">test de aroma</a>.</p>';
+    const corta = !q && !filtro.fam && filtro.para === 'todas' && !verTodas && L.length > 12;
+    const V = corta ? L.slice(0, 12) : L;
+    $('#verMas').hidden = !corta; if (corta) $('#verMas').textContent = `Ver las ${L.length - 12} fragancias restantes`;
+    $('#productos').innerHTML = L.length ? V.map(tarjeta).join('') : '<p style="color:var(--muted)">No encontré fragancias con eso. Prueba otra palabra u otro tipo de aroma, o haz el <a href="#aroma">test de aroma</a>.</p>';
   }
   $('#qProd').addEventListener('input', pintar);
+  $('#verMas').onclick = () => { verTodas = true; const n = $$('#productos .prod').length; pintar(); const sig = $$('#productos .prod')[n]; if (sig) sig.querySelector('button, a').focus({ preventScroll:true }); };
   $$('[data-f]').forEach(b => b.onclick = () => { $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); filtro.para = b.dataset.f; pintar(); });
   $$('[data-fam]').forEach(b => b.onclick = () => { $$('[data-fam]').forEach(x => x.setAttribute('aria-pressed', x === b)); filtro.fam = b.dataset.fam; pintar(); });
   pintar();
