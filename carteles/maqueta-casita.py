@@ -22,12 +22,12 @@ def guirnalda(x0,x1,y,caida,paso,s=1,verde=True):
 A('<defs>'
   '<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2f5e"/><stop offset="1" stop-color="#3a5a95"/></linearGradient>'
   '<linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfdbe6"/><stop offset="1" stop-color="#b9c8d6"/></linearGradient>'
-  '<linearGradient id="vidrio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#f3a95e"/></linearGradient>'
+  '<linearGradient id="vidrio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf6"/><stop offset="1" stop-color="#d9dfe6"/></linearGradient>'
   '<linearGradient id="puerta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d1424"/><stop offset=".5" stop-color="#9c1f31"/><stop offset="1" stop-color="#7d1424"/></linearGradient>'
   '<linearGradient id="piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7a6c"/><stop offset="1" stop-color="#6d5f53"/></linearGradient>'
   '<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#e2b13f"/><stop offset="1" stop-color="#a8782a"/></linearGradient>'
   '<linearGradient id="pino" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9a58"/><stop offset="1" stop-color="#145e34"/></linearGradient>'
-  '<radialGradient id="luz"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>'
+  '<radialGradient id="luz"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
   '<radialGradient id="vin" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0a1230" stop-opacity=".5"/></radialGradient>'
   '<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="6" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>'
   '<filter id="bl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="6"/></filter><filter id="bl1"><feGaussianBlur stdDeviation="1.2"/></filter><filter id="bl3"><feGaussianBlur stdDeviation="30"/></filter>'
@@ -39,9 +39,9 @@ A('<path d="M-20 40 L1620 40 L1620 150 L-20 150Z" fill="#3b3438"/>')
 A('<path d="M-20 34 Q200 10 420 30 T860 26 T1300 30 T1620 24 L1620 70 Q1400 86 1200 70 T800 76 T400 70 T-20 74Z" fill="#fbfdff"/><rect x="-20" y="140" width="1640" height="22" fill="#f4f1ea"/>')
 for x in range(30,1600,70): A(f'<path d="M{x} 160 l6 0 l-3 {random.randint(14,34)}Z" fill="#e8f4ff" opacity=".9"/>')
 A(guirnalda(0,1600,166,30,80,1,False))
-# ventana grande con el árbol
+# ventana grande con el regalo
 A('<rect x="70" y="218" width="420" height="392" rx="6" fill="#f7f4ee" filter="url(#sombra)"/><rect x="90" y="238" width="380" height="352" fill="url(#vidrio)"/><circle cx="280" cy="420" r="220" fill="url(#luz)"/>')
-A('<rect x="168" y="250" width="224" height="290" rx="4" fill="url(#oro)" filter="url(#sombra)"/><image href="cartel-navidad-arbol.png" x="175" y="257" width="210" height="272"/>')
+A('<rect x="168" y="250" width="224" height="290" rx="4" fill="url(#oro)" filter="url(#sombra)"/><image href="cartel-navidad-regalo.png" x="175" y="257" width="210" height="272"/>')
 A('<path d="M110 258 L220 258 L130 580 L90 580Z" fill="#fff" opacity=".08"/>')
 A(guirnalda(70,490,226,40,105,1.05,True))
 A('<path d="M60 606 Q80 588 140 594 T280 590 T420 594 T500 604 L500 620 L60 620Z" fill="#fbfdff"/><rect x="58" y="608" width="444" height="16" fill="#f4f1ea"/>')
@@ -76,11 +76,11 @@ for x in (920,1350):
     for k in range(9):
         yy=590+k*48; c=cols[k%6]; A(f'<circle cx="{x+(8 if k%2 else 36)}" cy="{yy}" r="14" fill="{c}" opacity=".45" filter="url(#bl)"/><circle cx="{x+(8 if k%2 else 36)}" cy="{yy}" r="6" fill="{c}"/>')
     A(f'<path d="M{x+4} 600 l-14 -12 v24Z M{x+40} 600 l14 -12 v24Z" fill="#d11c31"/><circle cx="{x+22}" cy="600" r="8" fill="#b5162a"/>')
-# cartel grande del regalo, con marco dorado y luz
+# cartel grande del árbol (18x24), con marco dorado y luz
 A('<ellipse cx="740" cy="760" rx="300" ry="340" fill="#fff3c8" opacity=".35" filter="url(#bl3)"/>')
-A('<g filter="url(#sombra)"><rect x="512" y="430" width="456" height="584" rx="10" fill="url(#oro)"/><rect x="522" y="440" width="436" height="564" rx="6" fill="#fffaf0"/></g>')
-A('<image href="cartel-navidad-regalo.png" x="530" y="448" width="420" height="543"/>')
-A('<path d="M508 432 q60 -18 120 -6 t140 -4 t204 6 v10 h-464Z" fill="#fbfdff"/>')
+A('<g filter="url(#sombra)"><rect x="512" y="414" width="456" height="602" rx="10" fill="url(#oro)"/><rect x="522" y="424" width="436" height="582" rx="6" fill="#fffaf0"/></g>')
+A('<image href="cartel-navidad-arbol-18x24.png" x="530" y="435" width="420" height="560"/>')
+A('<path d="M508 416 q60 -18 120 -6 t140 -4 t204 6 v10 h-464Z" fill="#fbfdff"/>')
 for x,y in [(528,640),(952,640),(528,960),(952,960)]: A(f'<rect x="{x-6}" y="{y-14}" width="12" height="28" rx="3" fill="#222"/>')
 # pino navideño decorado (a la derecha del porche)
 px,top,base=1462,300,1030
