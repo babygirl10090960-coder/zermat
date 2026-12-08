@@ -16,7 +16,7 @@ def cuerda(pts,s=1.2):
             out+=foco(bx,by+6,cols[(i*2+int(t*3))%6],random.choice([-12,-6,8,14]),s)
     return out
 A('<defs><linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfdbe6"/><stop offset="1" stop-color="#b6c5d4"/></linearGradient>'
-  '<radialGradient id="dentro" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#ffe6b5"/><stop offset=".7" stop-color="#f5b56b"/><stop offset="1" stop-color="#d98a45"/></radialGradient>'
+  '<radialGradient id="dentro" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#fbfaf6"/><stop offset=".7" stop-color="#e9ecef"/><stop offset="1" stop-color="#cfd6de"/></radialGradient>'
   '<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#e2b13f"/><stop offset="1" stop-color="#a8782a"/></linearGradient>'
   '<radialGradient id="vin" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0a1230" stop-opacity=".45"/></radialGradient>'
   '<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="5" dy="9" stdDeviation="8" flood-color="#000" flood-opacity=".3"/></filter>'
@@ -27,8 +27,6 @@ for y in range(10,H,34): A(f'<rect y="{y}" width="{W}" height="3" fill="#a3b4c4"
 X0,Y0,X1,Y1=200,180,1200,1250
 A(f'<rect x="{X0-40}" y="{Y0-40}" width="{X1-X0+80}" height="{Y1-Y0+80}" rx="8" fill="#f7f4ee" filter="url(#sombra)"/>')
 A(f'<rect x="{X0}" y="{Y0}" width="{X1-X0}" height="{Y1-Y0}" fill="url(#dentro)"/>')
-# cortinas
-A(f'<path d="M{X0} {Y0} h150 q-40 300 -10 560 q30 250 -20 {Y1-Y0-560} h-120Z" fill="#b3263a" opacity=".85"/><path d="M{X1} {Y0} h-150 q40 300 10 560 q-30 250 20 {Y1-Y0-560} h120Z" fill="#b3263a" opacity=".85"/>')
 # cartel 18x24 pegado al vidrio (proporción 3:4)
 pw=600; ph=800; px=(X0+X1)/2-pw/2; py=Y0+(Y1-Y0-ph)/2-10
 A(f'<image href="cartel-navidad-arbol-18x24.png" x="{px:.0f}" y="{py:.0f}" width="{pw}" height="{ph}" filter="url(#sombra)"/>')
