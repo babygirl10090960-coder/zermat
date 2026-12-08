@@ -1,0 +1,19 @@
+/* Estilo común de los carteles. Medidas en pulgadas para que imprima exacto. */
+:root{
+  --plum:#2a0f22; --plum-2:#3d1232; --wine:#5b1a43; --rose:#b04870; --rose-2:#e48aab;
+  --blush:#fbeef3; --cream:#fff8f1; --gold:#d4a85a; --gold-2:#f1d08f; --ink:#22131c; --wa:#13814a;
+  --display:"Fraunces", Georgia, serif; --body:"Outfit", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d9cdd3}
+body{font-family:var(--body);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hoja{position:relative;overflow:hidden;margin:0 auto}
+@media screen{body{padding:24px}.hoja{box-shadow:0 20px 60px rgba(0,0,0,.3)}}
+@media print{html,body{background:none}body{padding:0}}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:.95;letter-spacing:-.01em}
+.qr svg{display:block;width:100%;height:100%}
+.wa-ico{display:inline-block;vertical-align:middle}
+/* Medallón de producto: las fotos tienen fondo blanco, así que van dentro de un círculo claro */
+.med{border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0%,#fff7fa 60%,#f6e3ec 100%);display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 .05in var(--gold),0 .12in .3in rgba(0,0,0,.35)}
+.med img{width:118%;height:118%;object-fit:contain;mix-blend-mode:multiply}
+.chispa{position:absolute;color:var(--gold-2)}
