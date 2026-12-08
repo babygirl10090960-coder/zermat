@@ -52,6 +52,7 @@ h3{font-size:1rem;margin:0 0 4px}
 .muted{color:var(--muted);font-size:.9rem}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .spread{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.spread>button,.spread>.row{flex-shrink:0;white-space:nowrap}.spread>div:first-child{min-width:0;overflow-wrap:anywhere}
 button,.btn{font:inherit;border:0;border-radius:10px;padding:9px 14px;background:var(--brand);color:var(--brand-ink);cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}
 button.sec{background:var(--soft);color:var(--ink)}
 button.ghost{background:transparent;color:var(--brand);padding:6px 8px}
@@ -556,7 +557,7 @@ function formCompra(cid){
 function guardarCompra(cid){
   const c=cli(cid), perfume=$('#fPer').value.trim(), precio=Number($('#fPre').value)||0;
   if(!perfume||!precio){ toast('Pon producto y precio'); return; }
-  const abo=$('#fAbo').value===''?precio:Number($('#fAbo').value)||0;
+  const abo=Math.min(precio,Math.max(0,$('#fAbo').value===''?precio:Number($('#fAbo').value)||0));
   const ay=$('#fAyu')?.value, nv={id:uid(),perfume,precio,abonado:abo,fecha:$('#fFec').value||hoyISO()};
   if(ay&&ayu(ay)){ nv.ayudante=ay; nv.pct=ayu(ay).pct; }
   c.compras.push(nv);
@@ -568,7 +569,7 @@ function abonar(cid,pid){
   const p=cli(cid).compras.find(x=>x.id===pid); const s=(Number(p.precio)||0)-(Number(p.abonado)||0);
   abrir(`<h3>💵 Registrar pago</h3><p class="muted">${esc(p.perfume)} · debe ${dinero(s)}</p>
     <label>¿Cuánto te pagó?</label><input id="fAb" type="number" inputmode="decimal" value="${s}">
-    <div class="dlg-actions"><button onclick="(()=>{const p=cli('${cid}').compras.find(x=>x.id==='${pid}');p.abonado=(Number(p.abonado)||0)+(Number(document.getElementById('fAb').value)||0);guardar();cerrar();render();toast('Pago anotado ✅')})()">Guardar</button><button class="sec" onclick="cerrar()">Cancelar</button></div>`);
+    <div class="dlg-actions"><button onclick="(()=>{const p=cli('${cid}').compras.find(x=>x.id==='${pid}');const v=Number(document.getElementById('fAb').value)||0;if(v<=0){toast('Escribe cuánto te pagó');return;}p.abonado=Math.min(Number(p.precio)||0,(Number(p.abonado)||0)+v);guardar();cerrar();render();toast('Pago anotado ✅')})()">Guardar</button><button class="sec" onclick="cerrar()">Cancelar</button></div>`);
 }
 function formMuestra(cid){
   abrir(`<h3>🎁 Muestra para ${esc(cli(cid).nombre)}</h3>${opcionesPerfume()}
@@ -1461,7 +1462,7 @@ async function exportar(){
 function importar(f){
   if(!f) return; if(f.size>10*1024*1024){ toast('Ese archivo es demasiado grande para ser un respaldo'); return; } const r=new FileReader();
   r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d || typeof d!=='object' || !Array.isArray(d.clientas) || ['equipo','perfumes','interesadas','negocios','ayudantes','pagosAyud'].some(k=>d[k]!==undefined && !Array.isArray(d[k]))) throw 0;
-    confirmar('Tus datos actuales se reemplazarán con los del respaldo.', ()=>{ S=Object.assign(defaults(),d); guardar(); render(); toast('Respaldo cargado ✅'); }, 'Sí, cargar respaldo');
+    confirmar('Tus datos actuales se reemplazarán con los del respaldo.', ()=>{ S=Object.assign(defaults(),d); S.clientas=S.clientas.filter(c=>c&&typeof c==='object').map(c=>Object.assign({id:uid(),nombre:'Sin nombre',tel:'',notas:''},c,{compras:Array.isArray(c.compras)?c.compras:[],muestras:Array.isArray(c.muestras)?c.muestras:[]})); guardar(); render(); toast('Respaldo cargado ✅'); }, 'Sí, cargar respaldo');
   }catch(e){ toast('Ese archivo no es un respaldo válido'); } };
   r.readAsText(f);
 }

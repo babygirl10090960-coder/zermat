@@ -818,7 +818,9 @@ body.con-bolsa footer{padding-bottom:110px}
   function enviar(form, texto){
     const req = [...form.querySelectorAll('[required]')].find(i => !i.value.trim());
     if (req){ req.focus(); req.setCustomValidity('Escribe este dato'); req.reportValidity(); req.oninput = () => req.setCustomValidity(''); return false; }
-    window.open(wa(texto), '_blank', 'noopener') || (location.href = wa(texto));
+    // Con 'noopener' window.open siempre devuelve null y la tienda se iba también a WhatsApp (se abría dos veces).
+    const url = wa(texto), w = window.open(url, '_blank');
+    if (w) w.opener = null; else location.href = url;
   }
   const val = (f, n) => (f.elements[n]?.value || '').replace(/[\u0000-\u001f#]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
   $('#fMayoreo').onsubmit = e => { e.preventDefault(); const f = e.target;
