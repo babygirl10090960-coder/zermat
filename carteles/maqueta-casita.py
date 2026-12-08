@@ -2,7 +2,8 @@ import random, math
 random.seed(4)
 W,H0=1600,1200
 T=420
-H=H0+T
+PATIO=190
+H=H0+T+PATIO
 o=[];A=o.append
 cols=['#ffd23f','#35d07f','#3fa9f5','#ff5a6e','#ffffff','#ff9de2']
 def foco(x,y,c,ang=0,s=1):
@@ -145,7 +146,7 @@ A('<path d="M124 594 q50 -14 100 -4 t110 -3 t122 5 v8 h-332Z" fill="#fbfdff"/>')
 for x,y in [(140,700),(440,700),(140,940),(440,940)]: A(f'<rect x="{x-5}" y="{y-12}" width="10" height="24" rx="3" fill="#222"/>')
 # Peluche: toy poodle color champaña con collar rojo
 def poodle(x,y,k=1.5):
-    c1,c2,c3='#fdfcf9','#e6e1d8','#ffffff'; cafe='#d8b48a'
+    c1,c2,c3='#f3e4cf','#e3c9a6','#fffaf2'; cafe='#d2ad80'
     g=f'<g transform="translate({x} {y}) scale({k})">'
     g+=f'<ellipse cx="0" cy="4" rx="62" ry="10" fill="#000" opacity=".18"/>'
     for cx,cy,r in [(46,-78,16),(40,-92,14)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{cafe}"/>'
@@ -177,9 +178,37 @@ for cx,cy,k in [(90,1120,1),(300,1135,.8),(1180,1130,.85),(1420,1125,1)]:
     for dx,dy,r in [(-50,-6,30),(0,-30,38),(46,-8,30)]: A(f'<ellipse cx="{cx+dx*k:.0f}" cy="{cy+dy*k:.0f}" rx="{r*k:.0f}" ry="{r*k*.55:.0f}" fill="#fbfdff"/>')
     for dx,dy in [(-30,18),(20,8),(40,30),(-6,34)]:
         c=random.choice(cols); A(f'<circle cx="{cx+dx*k:.0f}" cy="{cy+dy*k:.0f}" r="10" fill="{c}" opacity=".45" filter="url(#bl)"/><circle cx="{cx+dx*k:.0f}" cy="{cy+dy*k:.0f}" r="5" fill="{c}"/>')
+# patio con nieve y tres perrotes (mezcla de pitbull) cuidando la casita
+A(f'<rect y="1185" width="{W}" height="{PATIO+40}" fill="#eef4fb"/><path d="M0 1190 Q300 1160 600 1185 T1200 1180 T1620 1185 L1620 1230 L0 1230Z" fill="#f7fbff"/>')
+for _ in range(60): A(f'<ellipse cx="{random.uniform(0,W):.0f}" cy="{random.uniform(1220,1200+PATIO):.0f}" rx="{random.uniform(20,60):.0f}" ry="4" fill="#dbe5f0" opacity=".7"/>')
+def pitbull(x,y,k,col,osc,blanco,panuelo):
+    g=f'<g transform="translate({x} {y}) scale({k})">'
+    g+=f'<ellipse cx="0" cy="2" rx="80" ry="12" fill="#5a6a80" opacity=".25"/>'
+    g+=f'<path d="M52 -14 q34 -6 40 -34" stroke="{col}" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    for sx in (-1,1): g+=f'<ellipse cx="{sx*40}" cy="-34" rx="34" ry="36" fill="{col}"/><ellipse cx="{sx*46}" cy="-6" rx="22" ry="9" fill="{col}"/>'
+    g+=f'<path d="M-50 -40 Q-56 -120 -30 -140 L30 -140 Q56 -120 50 -40 Q0 -20 -50 -40Z" fill="{col}"/>'
+    g+=f'<path d="M-20 -128 Q0 -136 20 -128 Q26 -80 0 -46 Q-26 -80 -20 -128Z" fill="{blanco}"/>'
+    for lx in (-30,12):
+        g+=f'<rect x="{lx}" y="-92" width="18" height="88" rx="8" fill="{col}"/><ellipse cx="{lx+9}" cy="-4" rx="13" ry="8" fill="{blanco}"/>'
+    g+=f'<path d="M-40 -186 l-18 -8 q-4 20 10 30Z M40 -186 l18 -8 q4 20 -10 30Z" fill="{osc}"/>'
+    g+=f'<ellipse cx="0" cy="-176" rx="48" ry="40" fill="{col}"/>'
+    for sx in (-1,1): g+=f'<circle cx="{sx*30}" cy="-158" r="24" fill="{col}"/>'
+    g+=f'<path d="M-6 -214 Q0 -220 6 -214 L10 -160 L-10 -160Z" fill="{blanco}"/>'
+    g+=f'<ellipse cx="0" cy="-146" rx="28" ry="20" fill="{blanco}"/>'
+    g+=f'<ellipse cx="0" cy="-156" rx="11" ry="7.5" fill="#2a2222"/><ellipse cx="-3" cy="-158" rx="3" ry="2" fill="#fff" opacity=".6"/>'
+    g+=f'<path d="M0 -149 v6 M0 -143 q-9 8 -16 2 M0 -143 q9 8 16 2" stroke="#2a2222" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+    g+=f'<path d="M-6 -139 q6 12 12 0Z" fill="#e98a9a"/>'
+    for sx in (-1,1):
+        g+=f'<circle cx="{sx*19}" cy="-180" r="6" fill="#2a1a14"/><circle cx="{sx*19+2}" cy="-182" r="2" fill="#fff"/>'
+        g+=f'<path d="M{sx*27} -192 q{-sx*8} -5 {-sx*15} -1" stroke="{osc}" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    g+=f'<path d="M-38 -134 Q0 -120 38 -134 L0 -94Z" fill="{panuelo}"/><path d="M-38 -134 Q0 -120 38 -134" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-dasharray="4 5"/>'
+    return g+'</g>'
+A(pitbull(250,1345,1.35,'#8a8f98','#5d626b','#f7f5f0','#d11c31'))
+A(pitbull(1170,1350,1.4,'#a8754a','#7a5232','#f7f1e6','#1f8a4c'))
+A(pitbull(1440,1345,1.35,'#3a3436','#1f1b1c','#f4f1ea','#d11c31'))
 A('</g>')
 # nieve cayendo
-for _ in range(280):
+for _ in range(700):
     r=random.choice([1.6,2.2,2.8,3.4,4.2,5.5]); x=random.uniform(0,W); y=random.uniform(0,H)
     A(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#fff" opacity="{random.uniform(.55,.95):.2f}"{" filter=\"url(#bl1)\"" if r>4 else ""}/>')
 A(f'<rect width="{W}" height="{H}" fill="url(#vin)"/>')
