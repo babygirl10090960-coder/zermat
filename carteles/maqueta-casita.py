@@ -145,7 +145,7 @@ A('<path d="M124 594 q50 -14 100 -4 t110 -3 t122 5 v8 h-332Z" fill="#fbfdff"/>')
 for x,y in [(140,700),(440,700),(140,940),(440,940)]: A(f'<rect x="{x-5}" y="{y-12}" width="10" height="24" rx="3" fill="#222"/>')
 # Peluche: toy poodle color champaña con collar rojo
 def poodle(x,y,k=1.5):
-    c1,c2,c3='#fdfcf9','#e6e1d8','#ffffff'; cafe='#8b5a36'
+    c1,c2,c3='#fdfcf9','#e6e1d8','#ffffff'; cafe='#d8b48a'
     g=f'<g transform="translate({x} {y}) scale({k})">'
     g+=f'<ellipse cx="0" cy="4" rx="62" ry="10" fill="#000" opacity=".18"/>'
     for cx,cy,r in [(46,-78,16),(40,-92,14)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{cafe}"/>'
@@ -165,9 +165,11 @@ def poodle(x,y,k=1.5):
     g+=f'<ellipse cx="5" cy="-113" rx="12" ry="11" fill="{cafe}" opacity=".85"/>'
     for ex in (-19,5): g+=f'<circle cx="{ex}" cy="-112" r="5.2" fill="#2a1a14"/><circle cx="{ex+1.8}" cy="-114" r="1.7" fill="#fff"/>'
     g+=f'<circle cx="-24" cy="-100" r="5" fill="#f3a6b0" opacity=".5"/><circle cx="10" cy="-100" r="5" fill="#f3a6b0" opacity=".5"/>'
+    g+='<path d="M-34 -146 Q-30 -186 4 -188 Q36 -188 50 -158 Q44 -152 40 -156 Q30 -170 18 -146Z" fill="#d11c31"/><path d="M4 -188 Q36 -188 50 -158 Q44 -152 40 -156 Q34 -172 20 -180Z" fill="#a8142a"/>'
+    g+='<rect x="-40" y="-154" width="66" height="18" rx="9" fill="#ffffff" stroke="#e6e1d8" stroke-width="1.5"/><circle cx="48" cy="-152" r="11" fill="#ffffff" stroke="#e6e1d8" stroke-width="1.5"/>'
     return g+'</g>'
 
-o.insert(idx_perro,poodle(270,590,1.85)+'<g transform="translate(395 300) rotate(6)"><path d="M-22 -40 L0 -58 L22 -40" stroke="#8a7a6c" stroke-width="2" fill="none"/><rect x="-52" y="-40" width="104" height="40" rx="12" fill="#fffaf0" stroke="#2f8a4f" stroke-width="3"/><text x="0" y="-13" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="21" fill="#1f6a3c">Peluche</text></g>')
+o.insert(idx_perro,poodle(270,592,1.72)+'<g transform="translate(395 300) rotate(6)"><path d="M-22 -40 L0 -58 L22 -40" stroke="#8a7a6c" stroke-width="2" fill="none"/><rect x="-52" y="-40" width="104" height="40" rx="12" fill="#fffaf0" stroke="#2f8a4f" stroke-width="3"/><text x="0" y="-13" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="21" fill="#1f6a3c">Peluche</text></g>')
 # nieve en el suelo y arbustos
 A('<path d="M0 1150 Q200 1110 420 1140 T560 1150 L560 1200 L0 1200Z" fill="#f4f8ff"/><path d="M1040 1160 Q1300 1120 1620 1150 L1620 1200 L1040 1200Z" fill="#f4f8ff"/>')
 for cx,cy,k in [(90,1120,1),(300,1135,.8),(1180,1130,.85),(1420,1125,1)]:
