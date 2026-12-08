@@ -79,7 +79,7 @@ for y in range(178,1040,30): A(f'<rect y="{y}" width="{W}" height="3" fill="#a3b
 A('<rect x="-20" y="140" width="1640" height="22" fill="#f4f1ea"/>')
 for x in range(30,1600,70): A(f'<path d="M{x} 160 l6 0 l-3 {random.randint(14,34)}Z" fill="#e8f4ff" opacity=".9"/>')
 A(guirnalda(0,1600,166,30,80,1,False))
-# ventana izquierda con el cartel grande
+# ventana izquierda: Peluche esperando
 def ventana(x0):
     A(f'<rect x="{x0}" y="218" width="430" height="392" rx="6" fill="#f7f4ee" filter="url(#sombra)"/><rect x="{x0+20}" y="238" width="390" height="352" fill="url(#vidrio)"/><circle cx="{x0+215}" cy="420" r="220" fill="url(#luz)"/>')
 def ventana_fin(x0):
@@ -87,7 +87,8 @@ def ventana_fin(x0):
     A(guirnalda(x0,x0+430,226,40,105,1.05,True))
     A(f'<path d="M{x0-10} 606 Q{x0+10} 588 {x0+70} 594 T{x0+210} 590 T{x0+350} 594 T{x0+440} 604 L{x0+440} 620 L{x0-10} 620Z" fill="#fbfdff"/><rect x="{x0-12}" y="608" width="454" height="16" fill="#f4f1ea"/>')
 ventana(70)
-A('<rect x="158" y="255" width="254" height="334" rx="4" fill="url(#oro)" filter="url(#sombra)"/><image href="cartel-navidad-arbol-18x24.png" x="165" y="262" width="240" height="320"/>')
+A('<ellipse cx="285" cy="588" rx="120" ry="16" fill="#c9cfd8"/>')
+idx_perro=len(o)
 ventana_fin(70)
 # ventana derecha con un arbolito con luces adentro
 X=1100; ventana(X)
@@ -141,10 +142,10 @@ A('<g filter="url(#sombra)"><rect x="128" y="592" width="324" height="430" rx="8
 A('<image href="cartel-navidad-arbol-18x24.png" x="142" y="606" width="296" height="395"/>')
 A('<path d="M124 594 q50 -14 100 -4 t110 -3 t122 5 v8 h-332Z" fill="#fbfdff"/>')
 for x,y in [(140,700),(440,700),(140,940),(440,940)]: A(f'<rect x="{x-5}" y="{y-12}" width="10" height="24" rx="3" fill="#222"/>')
-# la perrita: toy poodle color champaña con moño rojo, sentada junto a la puerta
-def poodle(x,y):
+# Peluche: toy poodle color champaña con collar rojo
+def poodle(x,y,k=1.5):
     c1,c2,c3='#f1d2ad','#e2b88a','#fbe7cf'
-    g=f'<g transform="translate({x} {y}) scale(1.5)">'
+    g=f'<g transform="translate({x} {y}) scale({k})">'
     g+=f'<ellipse cx="0" cy="4" rx="62" ry="10" fill="#000" opacity=".18"/>'
     for cx,cy,r in [(46,-78,16),(40,-92,14)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c2}"/>'
     g+=f'<path d="M28 -64 q14 -12 14 -22" stroke="{c2}" stroke-width="7" fill="none"/>'
@@ -161,9 +162,9 @@ def poodle(x,y):
     g+=f'<path d="M-7 -93 q-5 6 -9 3 M-7 -93 q5 6 9 3" stroke="#2a1a14" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-10 -86 q3 7 6 0Z" fill="#e98a9a"/>'
     for ex in (-19,5): g+=f'<circle cx="{ex}" cy="-112" r="5.2" fill="#2a1a14"/><circle cx="{ex+1.8}" cy="-114" r="1.7" fill="#fff"/>'
     g+=f'<circle cx="-24" cy="-100" r="5" fill="#f3a6b0" opacity=".5"/><circle cx="10" cy="-100" r="5" fill="#f3a6b0" opacity=".5"/>'
-    g+=f'<path d="M-7 -154 l-16 -10 v20Z M-7 -154 l16 -10 v20Z" fill="#d11c31"/><circle cx="-7" cy="-154" r="5" fill="#b5162a"/>'
     return g+'</g>'
-A(poodle(1070,1036))
+
+o.insert(idx_perro,poodle(270,590,1.85)+'<g transform="translate(395 300) rotate(6)"><path d="M-22 -40 L0 -58 L22 -40" stroke="#8a7a6c" stroke-width="2" fill="none"/><rect x="-52" y="-40" width="104" height="40" rx="12" fill="#fffaf0" stroke="#2f8a4f" stroke-width="3"/><text x="0" y="-13" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="21" fill="#1f6a3c">Peluche</text></g>')
 # nieve en el suelo y arbustos
 A('<path d="M0 1150 Q200 1110 420 1140 T560 1150 L560 1200 L0 1200Z" fill="#f4f8ff"/><path d="M1040 1160 Q1300 1120 1620 1150 L1620 1200 L1040 1200Z" fill="#f4f8ff"/>')
 for cx,cy,k in [(90,1120,1),(300,1135,.8),(1180,1130,.85),(1420,1125,1)]:
