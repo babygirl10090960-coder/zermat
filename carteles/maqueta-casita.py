@@ -33,6 +33,7 @@ A('<defs>'
   '<radialGradient id="luz"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
   '<radialGradient id="vin" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0a1230" stop-opacity=".5"/></radialGradient>'
   '<filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="6" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter>'
+  '<filter id="contorno" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/><feFlood flood-color="#7d8594"/><feComposite in2="d" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
   '<filter id="bl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="6"/></filter><filter id="bl1"><feGaussianBlur stdDeviation="1.2"/></filter><filter id="bl3"><feGaussianBlur stdDeviation="30"/></filter>'
   '<pattern id="celos" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="34" height="34" fill="#6d5f53"/><rect width="9" height="34" fill="#f4f1ea"/><rect width="34" height="9" fill="#f4f1ea"/></pattern>'
   '</defs>')
@@ -182,8 +183,8 @@ for _ in range(60): A(f'<ellipse cx="{random.uniform(0,W):.0f}" cy="{random.unif
 def letrero(x,y,nombre):
     return (f'<g transform="translate({x} {y})"><rect x="-6" y="-10" width="12" height="50" fill="#6b4226"/><rect x="-62" y="-34" width="124" height="40" rx="6" fill="#9a6a43" stroke="#6b4226" stroke-width="3"/>'
             f'<path d="M-58 -34 q58 -12 116 0" stroke="#fbfdff" stroke-width="7" stroke-linecap="round"/><text x="0" y="-6" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="24" fill="#fff8e6">{nombre}</text></g>')
-def pitbull(x,y,k,col,osc,blanco,panuelo):
-    g=f'<g transform="translate({x} {y}) scale({k})">'
+def pitbull(x,y,k,col,osc,blanco,panuelo,contorno=False):
+    g=f'<g transform="translate({x} {y}) scale({k})"'+(' filter="url(#contorno)"' if contorno else '')+'>'
     g+=f'<ellipse cx="0" cy="2" rx="80" ry="12" fill="#5a6a80" opacity=".25"/>'
     g+=f'<path d="M52 -14 q34 -6 40 -34" stroke="{col}" stroke-width="9" fill="none" stroke-linecap="round"/>'
     for sx in (-1,1): g+=f'<ellipse cx="{sx*40}" cy="-34" rx="34" ry="36" fill="{col}"/><ellipse cx="{sx*46}" cy="-6" rx="22" ry="9" fill="{col}"/>'
@@ -206,8 +207,8 @@ def pitbull(x,y,k,col,osc,blanco,panuelo):
     for t in range(-3,4): g+=f'<path d="M{t*10-4} {-118+abs(t)*1.8:.1f} l4 -9 l4 9Z" fill="#cfd4da"/>'
     g+=f'<text x="0" y="-92" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="800" font-size="1" fill="none">{panuelo}</text>'
     return g+'</g>'
-A(pitbull(250,1335,1.35,'#8a8f98','#5d626b','#f7f5f0','Naila')); A(letrero(430,1360,'Naila'))
-A(pitbull(1110,1340,1.4,'#a8754a','#7a5232','#f7f1e6','Charlie')); A(letrero(965,1365,'Charlie'))
+A(pitbull(250,1335,1.35,'#efeae2','#a89d90','#ffffff','Naila',True)); A(letrero(430,1360,'Naila'))
+A(pitbull(1110,1340,1.4,'#d6b285','#9c7a52','#fbf5ea','Charlie')); A(letrero(965,1365,'Charlie'))
 A(pitbull(1375,1335,1.35,'#3a3436','#1f1b1c','#f4f1ea','Crazy')); A(letrero(1528,1365,'Crazy'))
 A('</g>')
 # nieve cayendo
