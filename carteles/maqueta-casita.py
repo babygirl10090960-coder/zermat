@@ -170,6 +170,18 @@ def poodle(x,y,k=1.5):
     return g+'</g>'
 
 o.insert(idx_perro,poodle(270,592,1.72)+'<g transform="translate(395 300) rotate(6)"><path d="M-22 -40 L0 -58 L22 -40" stroke="#8a7a6c" stroke-width="2" fill="none"/><rect x="-52" y="-40" width="104" height="40" rx="12" fill="#fffaf0" stroke="#2f8a4f" stroke-width="3"/><text x="0" y="-13" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="21" fill="#1f6a3c">Peluche</text></g>')
+# más luces en la casita
+def hilera(x0,y0,x1,y1,n,r=5):
+    for i in range(n+1):
+        t=i/n; x=x0+(x1-x0)*t; y=y0+(y1-y0)*t; c=cols[(i+int(x0))%6]
+        A(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r*2.6:.0f}" fill="{c}" opacity=".5" filter="url(#bl)"/><circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{c}"/>')
+for x0 in (70,1100):
+    hilera(x0+4,250,x0+4,600,10); hilera(x0+426,250,x0+426,600,10)
+hilera(669,300,669,1020,20); hilera(931,300,931,1020,20)
+hilera(6,190,6,1020,22); hilera(1594,190,1594,1020,22)
+A(guirnalda(-10,1610,1040,14,70,.8,False))
+for y,ext in [(1060,0),(1110,30),(1160,60)]:
+    hilera(612-ext,y+44,988+ext,y+44,int((380+2*ext)/28),4)
 # nieve en el suelo y arbustos
 A('<path d="M0 1150 Q200 1110 420 1140 T560 1150 L560 1200 L0 1200Z" fill="#f4f8ff"/><path d="M1040 1160 Q1300 1120 1620 1150 L1620 1200 L1040 1200Z" fill="#f4f8ff"/>')
 for cx,cy,k in [(90,1120,1),(300,1135,.8),(1180,1130,.85),(1420,1125,1)]:
@@ -183,7 +195,7 @@ for _ in range(60): A(f'<ellipse cx="{random.uniform(0,W):.0f}" cy="{random.unif
 def letrero(x,y,nombre):
     return (f'<g transform="translate({x} {y})"><rect x="-6" y="-10" width="12" height="50" fill="#6b4226"/><rect x="-62" y="-34" width="124" height="40" rx="6" fill="#9a6a43" stroke="#6b4226" stroke-width="3"/>'
             f'<path d="M-58 -34 q58 -12 116 0" stroke="#fbfdff" stroke-width="7" stroke-linecap="round"/><text x="0" y="-6" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="24" fill="#fff8e6">{nombre}</text></g>')
-def pitbull(x,y,k,col,osc,blanco,panuelo,contorno=False):
+def pitbull(x,y,k,col,osc,blanco,panuelo,contorno=False,mancha=False):
     g=f'<g transform="translate({x} {y}) scale({k})"'+(' filter="url(#contorno)"' if contorno else '')+'>'
     g+=f'<ellipse cx="0" cy="2" rx="80" ry="12" fill="#5a6a80" opacity=".25"/>'
     g+=f'<path d="M52 -14 q34 -6 40 -34" stroke="{col}" stroke-width="9" fill="none" stroke-linecap="round"/>'
@@ -193,6 +205,7 @@ def pitbull(x,y,k,col,osc,blanco,panuelo,contorno=False):
     for lx in (-30,12):
         g+=f'<rect x="{lx}" y="-92" width="18" height="88" rx="8" fill="{col}"/><ellipse cx="{lx+9}" cy="-4" rx="13" ry="8" fill="{blanco}"/>'
     g+=f'<path d="M-44 -190 L-50 -236 L-18 -206Z M44 -190 L50 -236 L18 -206Z" fill="{osc}"/><path d="M-42 -196 L-46 -224 L-26 -206Z M42 -196 L46 -224 L26 -206Z" fill="#c98f8f" opacity=".5"/>'
+    if mancha: g+='<path d="M-44 -190 L-50 -236 L-18 -206Z" fill="#1f1b1c"/>'
     g+=f'<ellipse cx="0" cy="-176" rx="48" ry="40" fill="{col}"/>'
     for sx in (-1,1): g+=f'<circle cx="{sx*30}" cy="-158" r="24" fill="{col}"/>'
     g+=f'<path d="M-6 -214 Q0 -220 6 -214 L10 -160 L-10 -160Z" fill="{blanco}"/>'
@@ -200,6 +213,7 @@ def pitbull(x,y,k,col,osc,blanco,panuelo,contorno=False):
     g+=f'<ellipse cx="0" cy="-156" rx="11" ry="7.5" fill="#2a2222"/><ellipse cx="-3" cy="-158" rx="3" ry="2" fill="#fff" opacity=".6"/>'
     g+=f'<path d="M-18 -136 Q0 -144 18 -136 Q0 -128 -18 -136Z" fill="#3a1f22"/><path d="M-12 -139 l3 7 l3 -7Z M6 -139 l3 7 l3 -7Z" fill="#fff"/><path d="M0 -149 v8" stroke="#2a2222" stroke-width="2.2" stroke-linecap="round"/>'
     
+    if mancha: g+='<ellipse cx="-20" cy="-182" rx="17" ry="15" fill="#1f1b1c" transform="rotate(-12 -20 -182)"/>'
     for sx in (-1,1):
         g+=f'<circle cx="{sx*19}" cy="-180" r="6" fill="#2a1a14"/><circle cx="{sx*19+2}" cy="-182" r="2" fill="#fff"/>'
         g+=f'<path d="M{sx*32} -193 L{sx*8} -181" stroke="{osc}" stroke-width="8" stroke-linecap="round"/><path d="M{sx*6} -196 q{sx*4} 6 {sx*2} 12" stroke="{osc}" stroke-width="2.5" fill="none" opacity=".6"/>'
@@ -207,9 +221,10 @@ def pitbull(x,y,k,col,osc,blanco,panuelo,contorno=False):
     for t in range(-3,4): g+=f'<path d="M{t*10-4} {-118+abs(t)*1.8:.1f} l4 -9 l4 9Z" fill="#cfd4da"/>'
     g+=f'<text x="0" y="-92" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="800" font-size="1" fill="none">{panuelo}</text>'
     return g+'</g>'
-A(pitbull(250,1335,1.35,'#efeae2','#a89d90','#ffffff','Naila',True)); A(letrero(430,1360,'Naila'))
-A(pitbull(1110,1340,1.4,'#d6b285','#9c7a52','#fbf5ea','Charlie')); A(letrero(965,1365,'Charlie'))
-A(pitbull(1375,1335,1.35,'#3a3436','#1f1b1c','#f4f1ea','Crazy')); A(letrero(1528,1365,'Crazy'))
+A(pitbull(800,1064,1.0,'#3a3436','#1f1b1c','#f4f1ea','Crazy'))
+A(pitbull(935,1114,1.08,'#d6b285','#9c7a52','#fbf5ea','Charlie'))
+A(pitbull(655,1164,1.12,'#efeae2','#a89d90','#ffffff','Naila',True,True))
+A(letrero(470,1262,'Naila')); A(letrero(800,1300,'Crazy')); A(letrero(1130,1262,'Charlie'))
 A('</g>')
 # nieve cayendo
 for _ in range(700):
