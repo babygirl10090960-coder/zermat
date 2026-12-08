@@ -166,8 +166,6 @@ def poodle(x,y,k=1.5):
     g+=f'<ellipse cx="5" cy="-113" rx="12" ry="11" fill="{cafe}" opacity=".85"/>'
     for ex in (-19,5): g+=f'<circle cx="{ex}" cy="-112" r="5.2" fill="#2a1a14"/><circle cx="{ex+1.8}" cy="-114" r="1.7" fill="#fff"/>'
     g+=f'<circle cx="-24" cy="-100" r="5" fill="#f3a6b0" opacity=".5"/><circle cx="10" cy="-100" r="5" fill="#f3a6b0" opacity=".5"/>'
-    g+='<path d="M-34 -146 Q-30 -186 4 -188 Q36 -188 50 -158 Q44 -152 40 -156 Q30 -170 18 -146Z" fill="#d11c31"/><path d="M4 -188 Q36 -188 50 -158 Q44 -152 40 -156 Q34 -172 20 -180Z" fill="#a8142a"/>'
-    g+='<rect x="-40" y="-154" width="66" height="18" rx="9" fill="#ffffff" stroke="#e6e1d8" stroke-width="1.5"/><circle cx="48" cy="-152" r="11" fill="#ffffff" stroke="#e6e1d8" stroke-width="1.5"/>'
     return g+'</g>'
 
 o.insert(idx_perro,poodle(270,592,1.72)+'<g transform="translate(395 300) rotate(6)"><path d="M-22 -40 L0 -58 L22 -40" stroke="#8a7a6c" stroke-width="2" fill="none"/><rect x="-52" y="-40" width="104" height="40" rx="12" fill="#fffaf0" stroke="#2f8a4f" stroke-width="3"/><text x="0" y="-13" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="21" fill="#1f6a3c">Peluche</text></g>')
@@ -181,6 +179,9 @@ for cx,cy,k in [(90,1120,1),(300,1135,.8),(1180,1130,.85),(1420,1125,1)]:
 # patio con nieve y tres perrotes (mezcla de pitbull) cuidando la casita
 A(f'<rect y="1185" width="{W}" height="{PATIO+40}" fill="#eef4fb"/><path d="M0 1190 Q300 1160 600 1185 T1200 1180 T1620 1185 L1620 1230 L0 1230Z" fill="#f7fbff"/>')
 for _ in range(60): A(f'<ellipse cx="{random.uniform(0,W):.0f}" cy="{random.uniform(1220,1200+PATIO):.0f}" rx="{random.uniform(20,60):.0f}" ry="4" fill="#dbe5f0" opacity=".7"/>')
+def letrero(x,y,nombre):
+    return (f'<g transform="translate({x} {y})"><rect x="-6" y="-10" width="12" height="50" fill="#6b4226"/><rect x="-62" y="-34" width="124" height="40" rx="6" fill="#9a6a43" stroke="#6b4226" stroke-width="3"/>'
+            f'<path d="M-58 -34 q58 -12 116 0" stroke="#fbfdff" stroke-width="7" stroke-linecap="round"/><text x="0" y="-6" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="24" fill="#fff8e6">{nombre}</text></g>')
 def pitbull(x,y,k,col,osc,blanco,panuelo):
     g=f'<g transform="translate({x} {y}) scale({k})">'
     g+=f'<ellipse cx="0" cy="2" rx="80" ry="12" fill="#5a6a80" opacity=".25"/>'
@@ -190,22 +191,24 @@ def pitbull(x,y,k,col,osc,blanco,panuelo):
     g+=f'<path d="M-20 -128 Q0 -136 20 -128 Q26 -80 0 -46 Q-26 -80 -20 -128Z" fill="{blanco}"/>'
     for lx in (-30,12):
         g+=f'<rect x="{lx}" y="-92" width="18" height="88" rx="8" fill="{col}"/><ellipse cx="{lx+9}" cy="-4" rx="13" ry="8" fill="{blanco}"/>'
-    g+=f'<path d="M-40 -186 l-18 -8 q-4 20 10 30Z M40 -186 l18 -8 q4 20 -10 30Z" fill="{osc}"/>'
+    g+=f'<path d="M-44 -190 L-50 -236 L-18 -206Z M44 -190 L50 -236 L18 -206Z" fill="{osc}"/><path d="M-42 -196 L-46 -224 L-26 -206Z M42 -196 L46 -224 L26 -206Z" fill="#c98f8f" opacity=".5"/>'
     g+=f'<ellipse cx="0" cy="-176" rx="48" ry="40" fill="{col}"/>'
     for sx in (-1,1): g+=f'<circle cx="{sx*30}" cy="-158" r="24" fill="{col}"/>'
     g+=f'<path d="M-6 -214 Q0 -220 6 -214 L10 -160 L-10 -160Z" fill="{blanco}"/>'
     g+=f'<ellipse cx="0" cy="-146" rx="28" ry="20" fill="{blanco}"/>'
     g+=f'<ellipse cx="0" cy="-156" rx="11" ry="7.5" fill="#2a2222"/><ellipse cx="-3" cy="-158" rx="3" ry="2" fill="#fff" opacity=".6"/>'
-    g+=f'<path d="M0 -149 v6 M0 -143 q-9 8 -16 2 M0 -143 q9 8 16 2" stroke="#2a2222" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
-    g+=f'<path d="M-6 -139 q6 12 12 0Z" fill="#e98a9a"/>'
+    g+=f'<path d="M-18 -136 Q0 -144 18 -136 Q0 -128 -18 -136Z" fill="#3a1f22"/><path d="M-12 -139 l3 7 l3 -7Z M6 -139 l3 7 l3 -7Z" fill="#fff"/><path d="M0 -149 v8" stroke="#2a2222" stroke-width="2.2" stroke-linecap="round"/>'
+    
     for sx in (-1,1):
         g+=f'<circle cx="{sx*19}" cy="-180" r="6" fill="#2a1a14"/><circle cx="{sx*19+2}" cy="-182" r="2" fill="#fff"/>'
-        g+=f'<path d="M{sx*27} -192 q{-sx*8} -5 {-sx*15} -1" stroke="{osc}" stroke-width="3" fill="none" stroke-linecap="round"/>'
-    g+=f'<path d="M-38 -134 Q0 -120 38 -134 L0 -94Z" fill="{panuelo}"/><path d="M-38 -134 Q0 -120 38 -134" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-dasharray="4 5"/>'
+        g+=f'<path d="M{sx*32} -193 L{sx*8} -181" stroke="{osc}" stroke-width="8" stroke-linecap="round"/><path d="M{sx*6} -196 q{sx*4} 6 {sx*2} 12" stroke="{osc}" stroke-width="2.5" fill="none" opacity=".6"/>'
+    g+=f'<path d="M-40 -126 Q0 -110 40 -126" stroke="#1d1a1a" stroke-width="11" fill="none"/>'
+    for t in range(-3,4): g+=f'<path d="M{t*10-4} {-118+abs(t)*1.8:.1f} l4 -9 l4 9Z" fill="#cfd4da"/>'
+    g+=f'<text x="0" y="-92" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="800" font-size="1" fill="none">{panuelo}</text>'
     return g+'</g>'
-A(pitbull(250,1345,1.35,'#8a8f98','#5d626b','#f7f5f0','#d11c31'))
-A(pitbull(1170,1350,1.4,'#a8754a','#7a5232','#f7f1e6','#1f8a4c'))
-A(pitbull(1440,1345,1.35,'#3a3436','#1f1b1c','#f4f1ea','#d11c31'))
+A(pitbull(250,1335,1.35,'#8a8f98','#5d626b','#f7f5f0','Naila')); A(letrero(430,1360,'Naila'))
+A(pitbull(1110,1340,1.4,'#a8754a','#7a5232','#f7f1e6','Charlie')); A(letrero(965,1365,'Charlie'))
+A(pitbull(1375,1335,1.35,'#3a3436','#1f1b1c','#f4f1ea','Crazy')); A(letrero(1528,1365,'Crazy'))
 A('</g>')
 # nieve cayendo
 for _ in range(700):
