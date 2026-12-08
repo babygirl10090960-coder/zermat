@@ -39,9 +39,9 @@ A('<path d="M-20 40 L1620 40 L1620 150 L-20 150Z" fill="#3b3438"/>')
 A('<path d="M-20 34 Q200 10 420 30 T860 26 T1300 30 T1620 24 L1620 70 Q1400 86 1200 70 T800 76 T400 70 T-20 74Z" fill="#fbfdff"/><rect x="-20" y="140" width="1640" height="22" fill="#f4f1ea"/>')
 for x in range(30,1600,70): A(f'<path d="M{x} 160 l6 0 l-3 {random.randint(14,34)}Z" fill="#e8f4ff" opacity=".9"/>')
 A(guirnalda(0,1600,166,30,80,1,False))
-# ventana grande con el regalo
+# ventana grande con el árbol
 A('<rect x="70" y="218" width="420" height="392" rx="6" fill="#f7f4ee" filter="url(#sombra)"/><rect x="90" y="238" width="380" height="352" fill="url(#vidrio)"/><circle cx="280" cy="420" r="220" fill="url(#luz)"/>')
-A('<rect x="168" y="250" width="224" height="290" rx="4" fill="url(#oro)" filter="url(#sombra)"/><image href="cartel-navidad-regalo.png" x="175" y="257" width="210" height="272"/>')
+A('<rect x="168" y="250" width="224" height="290" rx="4" fill="url(#oro)" filter="url(#sombra)"/><image href="cartel-navidad-arbol.png" x="175" y="257" width="210" height="272"/>')
 A('<path d="M110 258 L220 258 L130 580 L90 580Z" fill="#fff" opacity=".08"/>')
 A(guirnalda(70,490,226,40,105,1.05,True))
 A('<path d="M60 606 Q80 588 140 594 T280 590 T420 594 T500 604 L500 620 L60 620Z" fill="#fbfdff"/><rect x="58" y="608" width="444" height="16" fill="#f4f1ea"/>')
