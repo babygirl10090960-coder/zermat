@@ -46,6 +46,15 @@ A('<rect x="738" y="110" width="124" height="14" rx="3" fill="#f4f1ea"/>')
 A('<path d="M732 114 L800 22 L868 114Z" fill="#3b3438"/><path d="M800 22 L868 114 L842 114Z" fill="#000" opacity=".2"/>')
 A('<path d="M800 26 L738 110" stroke="#fbfdff" stroke-width="7" stroke-linecap="round"/><path d="M800 26 L862 110" stroke="#fbfdff" stroke-width="5" stroke-linecap="round" opacity=".9"/>')
 A('<circle cx="800" cy="24" r="34" fill="#ffe27a" opacity=".45" filter="url(#bl)"/><path d="M800 -2 l7.6 15.4 17 2.5 -12.3 12 2.9 16.9 -15.2-8 -15.2 8 2.9-16.9 -12.3-12 17-2.5Z" fill="#ffd23f" stroke="#e2a93f" stroke-width="2" transform="translate(0 6)"/>')
+# luces del campanario
+for t in [i/9 for i in range(1,10)]:
+    for lado in (-1,1):
+        A(foco(800+lado*66*t, 30+84*t+6, cols[int(t*9+(lado>0)*2)%6], -lado*30, .7))
+for y in range(132,272,22):
+    for x in (749,851): A(f'<circle cx="{x}" cy="{y}" r="10" fill="{cols[(y//22+x)%6]}" opacity=".5" filter="url(#bl)"/><circle cx="{x}" cy="{y}" r="4" fill="{cols[(y//22+x)%6]}"/>')
+A(guirnalda(742,858,128,14,29,.6,True))
+A('<path d="M772 230 h56" stroke="#1f6a3c" stroke-width="8" stroke-linecap="round"/>')
+for x in range(776,830,9): A(f'<circle cx="{x}" cy="232" r="7" fill="{cols[x%6]}" opacity=".5" filter="url(#bl)"/><circle cx="{x}" cy="232" r="3" fill="{cols[x%6]}"/>')
 # frontón: pared triangular con ventana redonda
 A(f'<path d="M-20 {T+50} L800 228 L1620 {T+50}Z" fill="url(#pared)"/><rect y="{T+40}" width="{W}" height="130" fill="url(#pared)"/>')
 for y in range(250,T+150,30):
@@ -70,27 +79,47 @@ for y in range(178,1040,30): A(f'<rect y="{y}" width="{W}" height="3" fill="#a3b
 A('<rect x="-20" y="140" width="1640" height="22" fill="#f4f1ea"/>')
 for x in range(30,1600,70): A(f'<path d="M{x} 160 l6 0 l-3 {random.randint(14,34)}Z" fill="#e8f4ff" opacity=".9"/>')
 A(guirnalda(0,1600,166,30,80,1,False))
-# ventana grande con el árbol
-A('<rect x="70" y="218" width="420" height="392" rx="6" fill="#f7f4ee" filter="url(#sombra)"/><rect x="90" y="238" width="380" height="352" fill="url(#vidrio)"/><circle cx="280" cy="420" r="220" fill="url(#luz)"/>')
-A('<rect x="153" y="255" width="254" height="334" rx="4" fill="url(#oro)" filter="url(#sombra)"/><image href="cartel-navidad-arbol-18x24.png" x="160" y="262" width="240" height="320"/>')
-A('<path d="M110 258 L220 258 L130 580 L90 580Z" fill="#fff" opacity=".08"/>')
-A(guirnalda(70,490,226,40,105,1.05,True))
-A('<path d="M60 606 Q80 588 140 594 T280 590 T420 594 T500 604 L500 620 L60 620Z" fill="#fbfdff"/><rect x="58" y="608" width="444" height="16" fill="#f4f1ea"/>')
-# puerta
-A('<rect x="1000" y="270" width="270" height="770" fill="#f4f1ea" filter="url(#sombra)"/><rect x="1022" y="292" width="226" height="748" fill="url(#puerta)"/>')
-for y in (330,620): A(f'<rect x="1050" y="{y}" width="72" height="250" rx="4" fill="none" stroke="#6a0f1d" stroke-width="5"/><rect x="1148" y="{y}" width="72" height="250" rx="4" fill="none" stroke="#6a0f1d" stroke-width="5"/>')
-A('<circle cx="1220" cy="700" r="10" fill="#e8c165"/><circle cx="1135" cy="440" r="70" fill="none" stroke="#1d6b3a" stroke-width="30"/>')
+# ventana izquierda con el cartel grande
+def ventana(x0):
+    A(f'<rect x="{x0}" y="218" width="430" height="392" rx="6" fill="#f7f4ee" filter="url(#sombra)"/><rect x="{x0+20}" y="238" width="390" height="352" fill="url(#vidrio)"/><circle cx="{x0+215}" cy="420" r="220" fill="url(#luz)"/>')
+def ventana_fin(x0):
+    A(f'<path d="M{x0+40} 258 L{x0+150} 258 L{x0+60} 580 L{x0+20} 580Z" fill="#fff" opacity=".08"/>')
+    A(guirnalda(x0,x0+430,226,40,105,1.05,True))
+    A(f'<path d="M{x0-10} 606 Q{x0+10} 588 {x0+70} 594 T{x0+210} 590 T{x0+350} 594 T{x0+440} 604 L{x0+440} 620 L{x0-10} 620Z" fill="#fbfdff"/><rect x="{x0-12}" y="608" width="454" height="16" fill="#f4f1ea"/>')
+ventana(70)
+A('<rect x="158" y="255" width="254" height="334" rx="4" fill="url(#oro)" filter="url(#sombra)"/><image href="cartel-navidad-arbol-18x24.png" x="165" y="262" width="240" height="320"/>')
+ventana_fin(70)
+# ventana derecha con un arbolito con luces adentro
+X=1100; ventana(X)
+tx,tt,tb=X+215,282,560
+A(f'<circle cx="{tx}" cy="{(tt+tb)//2}" r="170" fill="#fff6d8" opacity=".55" filter="url(#bl3)"/>')
+A(f'<rect x="{tx-12}" y="{tb-10}" width="24" height="26" fill="#6b4226"/><path d="M{tx-34} {tb+10} h68 l-8 26 h-52Z" fill="#f4f1ea" stroke="#d8d3c6" stroke-width="2"/>')
+for y0,y1,w in [(tt+10,tt+120,110),(tt+70,tt+200,160),(tt+140,tb,210)]:
+    d=f'M{tx} {y0} L{tx+w/2} {y1} '+''.join(f'Q{tx+w/2-(k+.5)*w/5:.0f} {y1+12} {tx+w/2-(k+1)*w/5:.0f} {y1} ' for k in range(5))+'Z'
+    A(f'<path d="{d}" fill="url(#pino)"/>')
+for k in range(30):
+    t=k/30; y=tt+40+t*(tb-tt-60); half=16+t*88
+    x=tx+random.uniform(-half*.85,half*.85); c=cols[k%6]
+    A(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="11" fill="{c}" opacity=".55" filter="url(#bl)"/><circle cx="{x:.0f}" cy="{y:.0f}" r="4.5" fill="{c}"/>')
+A(f'<circle cx="{tx}" cy="{tt+4}" r="30" fill="#fff3b0" opacity=".6" filter="url(#bl)"/><path transform="translate({tx} {tt+6}) scale(1)" d="M0-20 5.9-6.5 20.5-6.2 9.2 3.1 13.2 17.3 0 9.2-13.2 17.3-9.2 3.1-20.5-6.2-5.9-6.5Z" fill="#ffd54a"/>')
+for x,w,h,c,l in [(tx-80,46,34,'#3fa9f5','#fff'),(tx+82,40,44,'#f2c14e','#2f8a4f'),(tx+130,34,28,'#ffffff','#3fa9f5')]:
+    A(f'<rect x="{x-w/2}" y="{590-h}" width="{w}" height="{h}" rx="3" fill="{c}"/><rect x="{x-4}" y="{590-h}" width="8" height="{h}" fill="{l}"/><rect x="{x-w/2}" y="{590-h/2-4}" width="{w}" height="8" fill="{l}"/>')
+ventana_fin(X)
+# puerta en medio
+A('<rect x="665" y="270" width="270" height="770" fill="#f4f1ea" filter="url(#sombra)"/><rect x="687" y="292" width="226" height="748" fill="url(#puerta)"/>')
+for y in (330,620): A(f'<rect x="715" y="{y}" width="72" height="250" rx="4" fill="none" stroke="#6a0f1d" stroke-width="5"/><rect x="813" y="{y}" width="72" height="250" rx="4" fill="none" stroke="#6a0f1d" stroke-width="5"/>')
+A('<circle cx="885" cy="700" r="10" fill="#e8c165"/><circle cx="800" cy="440" r="70" fill="none" stroke="#1d6b3a" stroke-width="30"/>')
 for k in range(22):
-    a=k/22*2*math.pi; A(f'<circle cx="{1135+70*math.cos(a):.0f}" cy="{440+70*math.sin(a):.0f}" r="12" fill="{"#2a8a4c" if k%2 else "#1b5e33"}"/>')
-for a in (0.5,1.6,2.7,3.8,4.9,5.9): A(f'<circle cx="{1135+70*math.cos(a):.0f}" cy="{440+70*math.sin(a):.0f}" r="8" fill="#e3263b"/>')
-A('<path d="M1135 500 l-34 -22 v44Z M1135 500 l34 -22 v44Z" fill="#d11c31"/><circle cx="1135" cy="500" r="11" fill="#b5162a"/><path d="M1128 508 l-14 46 M1142 508 l14 46" stroke="#d11c31" stroke-width="10" stroke-linecap="round"/>')
-A(guirnalda(1000,1270,276,26,90,.9,True))
-A('<circle cx="1325" cy="430" r="120" fill="url(#luz)"/><rect x="1305" y="392" width="40" height="64" rx="6" fill="#ffe7a6" stroke="#2b2b2b" stroke-width="6"/><path d="M1298 392 h54 l-8 -18 h-38Z" fill="#2b2b2b"/>')
-A('<rect x="1290" y="640" width="34" height="52" rx="7" fill="#e9e2d2" stroke="#8a7f6a" stroke-width="3"/><circle cx="1307" cy="666" r="9" fill="#e8c165" stroke="#a88a3a" stroke-width="2"/>')
+    a=k/22*2*math.pi; A(f'<circle cx="{800+70*math.cos(a):.0f}" cy="{440+70*math.sin(a):.0f}" r="12" fill="{"#2a8a4c" if k%2 else "#1b5e33"}"/>')
+for a in (0.5,1.6,2.7,3.8,4.9,5.9): A(f'<circle cx="{800+70*math.cos(a):.0f}" cy="{440+70*math.sin(a):.0f}" r="8" fill="#e3263b"/>')
+A('<path d="M800 500 l-34 -22 v44Z M800 500 l34 -22 v44Z" fill="#d11c31"/><circle cx="800" cy="500" r="11" fill="#b5162a"/><path d="M793 508 l-14 46 M807 508 l14 46" stroke="#d11c31" stroke-width="10" stroke-linecap="round"/>')
+A(guirnalda(665,935,276,26,90,.9,True))
+A('<circle cx="590" cy="430" r="110" fill="url(#luz)"/><rect x="572" y="392" width="40" height="64" rx="6" fill="#ffe7a6" stroke="#2b2b2b" stroke-width="6"/><path d="M565 392 h54 l-8 -18 h-38Z" fill="#2b2b2b"/>')
+A('<rect x="978" y="430" width="34" height="52" rx="7" fill="#e9e2d2" stroke="#8a7f6a" stroke-width="3"/><circle cx="995" cy="456" r="9" fill="#e8c165" stroke="#a88a3a" stroke-width="2"/>')
 # piso, escalones
 A(f'<rect y="1030" width="{W}" height="44" fill="url(#piso)"/><rect y="1030" width="{W}" height="6" fill="#fbfdff"/><rect y="1074" width="{W}" height="140" fill="url(#celos)"/>')
 for y,ext in [(1060,0),(1110,30),(1160,60)]:
-    A(f'<rect x="{960-ext}" y="{y}" width="{380+2*ext}" height="50" fill="#8a7a6c"/><path d="M{960-ext} {y+2} q40 -14 90 -4 t110 -2 t100 2 t{80+2*ext} -2 v8 h-{380+2*ext}Z" fill="#fbfdff"/>')
+    A(f'<rect x="{610-ext}" y="{y}" width="{380+2*ext}" height="50" fill="#8a7a6c"/><path d="M{610-ext} {y+2} q40 -14 90 -4 t110 -2 t100 2 t{80+2*ext} -2 v8 h-{380+2*ext}Z" fill="#fbfdff"/>')
 # barandal
 def baranda(x0,x1):
     A(f'<rect x="{x0}" y="1000" width="{x1-x0}" height="18" fill="#efece4"/>')
@@ -98,47 +127,46 @@ def baranda(x0,x1):
     A(f'<rect x="{x0}" y="600" width="{x1-x0}" height="30" fill="#f7f4ee"/><rect x="{x0}" y="624" width="{x1-x0}" height="6" fill="#d8d3c6"/>')
     d=f'M{x0} 602 '+''.join(f'Q{x+30} {random.randint(578,588)} {x+60} {random.randint(592,598)} ' for x in range(x0,x1,60))+f'L{x1} 606 L{x0} 606Z'
     A(f'<path d="{d}" fill="#fbfdff"/>')
-baranda(-10,950); baranda(1350,1610)
-# más luces en la cerca: guirnalda verde con foquitos sobre el barandal y otra hilera abajo
-A(guirnalda(-10,950,618,46,120,1,True)); A(guirnalda(1350,1610,618,46,130,1,True))
-A(guirnalda(-10,950,990,-18,95,.8,False)); A(guirnalda(1350,1610,990,-18,95,.8,False))
-for x in (920,1350):
+baranda(-10,615); baranda(985,1610)
+A(guirnalda(-10,615,618,46,120,1,True)); A(guirnalda(985,1610,618,46,125,1,True))
+A(guirnalda(-10,615,990,-18,95,.8,False)); A(guirnalda(985,1610,990,-18,95,.8,False))
+for x in (615,941):
     A(f'<rect x="{x}" y="560" width="44" height="470" fill="#f7f4ee"/><rect x="{x+34}" y="560" width="10" height="470" fill="#d8d3c6"/><path d="M{x-6} 562 q28 -26 56 0Z" fill="#fbfdff"/>')
     for k in range(9):
         yy=590+k*48; c=cols[k%6]; A(f'<circle cx="{x+(8 if k%2 else 36)}" cy="{yy}" r="14" fill="{c}" opacity=".45" filter="url(#bl)"/><circle cx="{x+(8 if k%2 else 36)}" cy="{yy}" r="6" fill="{c}"/>')
     A(f'<path d="M{x+4} 600 l-14 -12 v24Z M{x+40} 600 l14 -12 v24Z" fill="#d11c31"/><circle cx="{x+22}" cy="600" r="8" fill="#b5162a"/>')
-# cartel grande del árbol (18x24), con marco dorado y luz
-A('<ellipse cx="740" cy="760" rx="300" ry="340" fill="#fff3c8" opacity=".35" filter="url(#bl3)"/>')
-A('<g filter="url(#sombra)"><rect x="512" y="414" width="456" height="602" rx="10" fill="url(#oro)"/><rect x="522" y="424" width="436" height="582" rx="6" fill="#fffaf0"/></g>')
-A('<image href="cartel-navidad-arbol-18x24.png" x="530" y="435" width="420" height="560"/>')
-A('<path d="M508 416 q60 -18 120 -6 t140 -4 t204 6 v10 h-464Z" fill="#fbfdff"/>')
-for x,y in [(528,640),(952,640),(528,960),(952,960)]: A(f'<rect x="{x-6}" y="{y-14}" width="12" height="28" rx="3" fill="#222"/>')
-# pino navideño decorado (a la derecha del porche)
-px,top,base=1462,300,1030
-A(f'<ellipse cx="{px}" cy="{base+4}" rx="130" ry="16" fill="#000" opacity=".18"/><rect x="{px-34}" y="{base-70}" width="68" height="74" rx="6" fill="#9c1f31"/><rect x="{px-40}" y="{base-78}" width="80" height="16" rx="4" fill="#7d1424"/>')
-pisos=[(top+20,top+210,70,150),(top+140,top+380,110,190),(top+290,base-70,150,230)]
-for i,(y0,y1,w0,w1) in enumerate(pisos):
-    d=f'M{px} {y0} L{px+w1/2} {y1} '+''.join(f'Q{px+w1/2-(k+.5)*w1/5:.0f} {y1+18} {px+w1/2-(k+1)*w1/5:.0f} {y1} ' for k in range(5))+'Z'
-    A(f'<path d="{d}" fill="url(#pino)"/>')
-    for k in range(5):
-        sx=px-w1/2+10+k*(w1-20)/4; A(f'<ellipse cx="{sx:.0f}" cy="{y1-2}" rx="{w1/11:.0f}" ry="6" fill="#fbfdff" opacity=".95"/>')
-    A(f'<path d="M{px} {y0} l-16 26 q16 8 32 0Z" fill="#fbfdff" opacity=".9"/>')
-# luces y esferas del pino
-for k in range(34):
-    t=k/34; y=top+60+t*(base-140-top-60); half=40+t*120
-    x=px+random.uniform(-half*.85,half*.85); c=cols[k%6]
-    A(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="13" fill="{c}" opacity=".5" filter="url(#bl)"/><circle cx="{x:.0f}" cy="{y:.0f}" r="5" fill="{c}"/>')
-for k in range(12):
-    t=(k+.5)/12; y=top+80+t*(base-160-top-80); half=40+t*115
-    x=px+random.uniform(-half*.8,half*.8); c=random.choice(['#e3263b','#f2c14e','#3fa9f5','#e3263b'])
-    A(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="11" fill="{c}"/><circle cx="{x-3:.0f}" cy="{y-4:.0f}" r="3.5" fill="#fff" opacity=".7"/>')
-A(f'<circle cx="{px}" cy="{top+6}" r="46" fill="#fff3b0" opacity=".5" filter="url(#bl)"/><path transform="translate({px} {top+8}) scale(1.6)" d="M0-20 5.9-6.5 20.5-6.2 9.2 3.1 13.2 17.3 0 9.2-13.2 17.3-9.2 3.1-20.5-6.2-5.9-6.5Z" fill="#ffd54a" stroke="#fff3b0" stroke-width="1.2"/>')
-# regalitos al pie del pino
-for x,w,h,c,l in [(1370,70,56,'#3fa9f5','#fff'),(1560,64,70,'#f2c14e','#d11c31')]:
-    A(f'<rect x="{x-w/2}" y="{1030-h}" width="{w}" height="{h}" rx="4" fill="{c}"/><rect x="{x-5}" y="{1030-h}" width="10" height="{h}" fill="{l}"/><rect x="{x-w/2}" y="{1030-h/2-5}" width="{w}" height="10" fill="{l}"/><path d="M{x} {1030-h} l-14 -12 v14Z M{x} {1030-h} l14 -12 v14Z" fill="{l}"/>')
+# cartel grande del árbol en el barandal izquierdo
+A('<ellipse cx="300" cy="820" rx="240" ry="260" fill="#fff3c8" opacity=".3" filter="url(#bl3)"/>')
+A('<g filter="url(#sombra)"><rect x="128" y="592" width="324" height="430" rx="8" fill="url(#oro)"/><rect x="136" y="600" width="308" height="414" rx="5" fill="#fffaf0"/></g>')
+A('<image href="cartel-navidad-arbol-18x24.png" x="142" y="606" width="296" height="395"/>')
+A('<path d="M124 594 q50 -14 100 -4 t110 -3 t122 5 v8 h-332Z" fill="#fbfdff"/>')
+for x,y in [(140,700),(440,700),(140,940),(440,940)]: A(f'<rect x="{x-5}" y="{y-12}" width="10" height="24" rx="3" fill="#222"/>')
+# la perrita: toy poodle color champaña con moño rojo, sentada junto a la puerta
+def poodle(x,y):
+    c1,c2,c3='#f1d2ad','#e2b88a','#fbe7cf'
+    g=f'<g transform="translate({x} {y}) scale(1.5)">'
+    g+=f'<ellipse cx="0" cy="4" rx="62" ry="10" fill="#000" opacity=".18"/>'
+    for cx,cy,r in [(46,-78,16),(40,-92,14)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c2}"/>'
+    g+=f'<path d="M28 -64 q14 -12 14 -22" stroke="{c2}" stroke-width="7" fill="none"/>'
+    for cx,cy,r in [(10,-40,34),(-12,-52,30),(18,-66,26),(-4,-24,28),(24,-24,24)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c2}"/>'
+    for cx,cy,r in [(-6,-46,28),(10,-30,24),(-20,-30,20)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c1}"/>'
+    for lx in (-22,2):
+        g+=f'<rect x="{lx}" y="-34" width="12" height="30" rx="6" fill="{c1}"/><circle cx="{lx+6}" cy="-4" r="11" fill="{c3}"/>'
+    g+=f'<path d="M-30 -78 q22 12 44 0 l-2 10 q-20 10 -40 0Z" fill="#d11c31"/><circle cx="-8" cy="-66" r="5" fill="#f2c14e" stroke="#a8782a" stroke-width="1.5"/>'
+    g+=f'<ellipse cx="-36" cy="-96" rx="15" ry="28" fill="{c2}"/><ellipse cx="22" cy="-96" rx="15" ry="28" fill="{c2}"/>'
+    for cx,cy,r in [(-36,-74,10),(22,-74,10)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c2}"/>'
+    g+=f'<circle cx="-7" cy="-108" r="30" fill="{c1}"/>'
+    for cx,cy,r in [(-7,-140,20),(-22,-134,14),(8,-134,14)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c3}"/>'
+    g+=f'<ellipse cx="-7" cy="-92" rx="16" ry="12" fill="{c3}"/><ellipse cx="-7" cy="-98" rx="5.5" ry="4.5" fill="#2a1a14"/>'
+    g+=f'<path d="M-7 -93 q-5 6 -9 3 M-7 -93 q5 6 9 3" stroke="#2a1a14" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-10 -86 q3 7 6 0Z" fill="#e98a9a"/>'
+    for ex in (-19,5): g+=f'<circle cx="{ex}" cy="-112" r="5.2" fill="#2a1a14"/><circle cx="{ex+1.8}" cy="-114" r="1.7" fill="#fff"/>'
+    g+=f'<circle cx="-24" cy="-100" r="5" fill="#f3a6b0" opacity=".5"/><circle cx="10" cy="-100" r="5" fill="#f3a6b0" opacity=".5"/>'
+    g+=f'<path d="M-7 -154 l-16 -10 v20Z M-7 -154 l16 -10 v20Z" fill="#d11c31"/><circle cx="-7" cy="-154" r="5" fill="#b5162a"/>'
+    return g+'</g>'
+A(poodle(1070,1036))
 # nieve en el suelo y arbustos
-A('<path d="M0 1150 Q200 1110 420 1140 T880 1150 L880 1200 L0 1200Z" fill="#f4f8ff"/><path d="M1340 1170 Q1480 1130 1620 1150 L1620 1200 L1340 1200Z" fill="#f4f8ff"/>')
-for cx,cy,k in [(90,1120,1),(230,1135,.8),(760,1130,.85)]:
+A('<path d="M0 1150 Q200 1110 420 1140 T560 1150 L560 1200 L0 1200Z" fill="#f4f8ff"/><path d="M1040 1160 Q1300 1120 1620 1150 L1620 1200 L1040 1200Z" fill="#f4f8ff"/>')
+for cx,cy,k in [(90,1120,1),(300,1135,.8),(1180,1130,.85),(1420,1125,1)]:
     for dx,dy,r in [(-50,10,42),(0,-8,52),(48,8,44),(-20,24,40),(28,26,40)]: A(f'<circle cx="{cx+dx*k:.0f}" cy="{cy+dy*k:.0f}" r="{r*k:.0f}" fill="#1f6a3c"/>')
     for dx,dy,r in [(-50,-6,30),(0,-30,38),(46,-8,30)]: A(f'<ellipse cx="{cx+dx*k:.0f}" cy="{cy+dy*k:.0f}" rx="{r*k:.0f}" ry="{r*k*.55:.0f}" fill="#fbfdff"/>')
     for dx,dy in [(-30,18),(20,8),(40,30),(-6,34)]:
