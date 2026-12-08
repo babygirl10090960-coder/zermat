@@ -501,6 +501,28 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);paddin
   .pasos .ic{grid-row:span 2;margin:0}
   .pasos li::before{font-size:3rem;top:8px;right:14px}
 }
+
+/* QR: del monitor al celular */
+.qr-card{display:flex;align-items:center;gap:16px;border-radius:20px;padding:12px 18px 12px 12px;max-width:390px}
+.qr-card[hidden]{display:none!important}
+.qr-img{flex:none;width:124px;height:124px;border-radius:14px;padding:2px;background:#fff;position:relative}
+.qr-img svg{width:100%;height:100%;display:block}
+.qr-card b{display:block;font-family:var(--display);font-size:1.1rem;line-height:1.2;margin-bottom:4px}
+.qr-card small{display:block;font-size:.86rem;line-height:1.4}
+.qr-oscuro{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.qr-oscuro small{color:#e9d6e0}
+.qr-oscuro .qr-img{box-shadow:0 0 0 4px rgba(212,168,90,.35),0 12px 30px rgba(0,0,0,.35)}
+.qr-claro{background:linear-gradient(135deg,#fff,#fdf0f5);border:1px solid #f3dce6;text-align:left;margin-top:6px;box-shadow:0 10px 26px rgba(91,26,67,.08)}
+.qr-claro small{color:var(--muted)}
+.qr-claro .qr-img{box-shadow:0 0 0 1px #f0d9e3,0 8px 20px rgba(91,26,67,.12)}
+.hero .qr-card{margin-top:26px}
+.qr-pie .qr-img{width:144px;height:144px}
+.qr-pie:not([hidden]) + .pie-nav{justify-content:flex-start}
+.qr-pie{grid-column:2;grid-row:1 / span 2;justify-self:end;align-self:start}
+.qr-img::after{content:"";position:absolute;inset:-6px;border-radius:18px;border:2px solid var(--gold);opacity:0;animation:qrLate 3.2s ease-out infinite}
+.qr-claro .qr-img::after{border-color:var(--rose-2)}
+@keyframes qrLate{0%{opacity:.7;transform:scale(.96)}70%,100%{opacity:0;transform:scale(1.08)}}
+@media (max-width:899px), (hover:none) and (pointer:coarse){.qr-card{display:none!important}}
 </style>
 </head>
 <body>
@@ -533,6 +555,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);paddin
         <ul class="trust">
           <li>Test de personalidad</li><li>Muestras gratis</li><li>Pagos en quincenas</li>
         </ul>
+        <div class="qr-card qr-oscuro" data-qr="qr-portada" hidden>
+          <div class="qr-img" aria-hidden="true"></div>
+          <div><b>Llévate la tienda en tu celular</b><small>Abre la cámara y apunta aquí. Pide tu muestra desde donde estés.</small></div>
+        </div>
       </div>
       <div class="hero-img">
         <img src="img/portada.webp" alt="Frasco de perfume iluminado por el sol" width="1000" height="1250" fetchpriority="high">
@@ -590,6 +616,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);paddin
           <div class="almas-mini" id="almasMini"></div>
           <button class="btn btn-rose" type="button" id="empezar" style="margin-top:8px">Empezar el test · 1 minuto</button>
           <p class="nota">Gratis. Al final te regalo una muestra de tu fragancia.</p>
+          <div class="qr-card qr-claro" data-qr="qr-test" data-ancla="#aroma" hidden>
+            <div class="qr-img" aria-hidden="true"></div>
+            <div><b>¿Prefieres hacerlo en tu celular?</b><small>Escanea y contesta el test desde el sillón 📱</small></div>
+          </div>
         </div>
       </div>
     </div>
@@ -670,6 +700,10 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);paddin
 <footer>
   <div class="wrap">
     <div><b style="font-family:var(--display);font-size:1.2rem" id="marcaPie">Aromas que Enamoran con Araceli Urquiza</b><br>WhatsApp: <a id="telPie" data-wa="Hola Araceli 🌸" href="https://wa.me/17738271587" target="_blank" rel="noopener">(773) 827-1587</a><br>Correo: <a id="correoPie" href="mailto:aromasquetenamoran@gmail.com">aromasquetenamoran@gmail.com</a></div>
+    <div class="qr-card qr-oscuro qr-pie" data-qr="qr-pie" data-wa-qr hidden>
+      <div class="qr-img" aria-hidden="true"></div>
+      <div><b>Escríbeme por WhatsApp</b><small>Escanea y se abre nuestro chat en tu celular, con tu mensaje listo.</small></div>
+    </div>
     <nav class="pie-nav" aria-label="Secciones"><a href="#fragancias">Fragancias</a><a href="#aroma">Test de aroma</a><a href="#temporadas">Temporadas</a><a href="#mayoreo">Mayoreo</a><a href="#equipo">Vende conmigo</a></nav>
     <p class="legal">Distribuidora independiente Zermat. Zermat es una marca de su respectivo dueño; esta no es la página oficial de Zermat. Precios y promociones según el catálogo vigente. · <a href="privacidad.html">Aviso de privacidad y términos</a> · <a href="admin.html" rel="nofollow">Panel</a></p>
   </div>
@@ -699,6 +733,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);paddin
   addEventListener('unhandledrejection', e=>anotar(e.reason && e.reason.message || e.reason));
 })();
 </script>
+<script src="vendor/qrcode.min.js"></script>
 <script src="config.js"></script>
 <script src="catalogo.js"></script>
 <script src="perfil.js"></script>
@@ -895,6 +930,32 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.08);paddin
   }).join('');
 
   /* ── Test de personalidad olfativa ── */
+  /* ── QR para pasar del monitor al celular (solo se ven en pantallas grandes) ── */
+  function qrBonito(texto, color){
+    try{
+      const q = qrcode(0, 'Q'); q.addData(unescape(encodeURIComponent(texto))); q.make();
+      const n = q.getModuleCount(), m = 3, t = n + m * 2, c = Math.floor(n / 2), hueco = Math.round(n * .09);
+      const esOjo = (r, k) => (r < 7 && k < 7) || (r < 7 && k >= n - 7) || (r >= n - 7 && k < 7);
+      let d = '';
+      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++){
+        if (!q.isDark(r, k) || esOjo(r, k) || (Math.abs(r - c) <= hueco && Math.abs(k - c) <= hueco)) continue;
+        d += `<circle cx="${k + m + .5}" cy="${r + m + .5}" r=".47"/>`;
+      }
+      const ojo = (x, y) => `<rect x="${x + .5}" y="${y + .5}" width="6" height="6" rx="1.9" fill="none" stroke="${color}" stroke-width="1"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx=".9"/>`;
+      const h = hueco + .3, cx = c + m + .5;
+      return `<svg viewBox="0 0 ${t} ${t}" role="img" aria-label="Código QR" xmlns="http://www.w3.org/2000/svg"><rect width="${t}" height="${t}" rx="3" fill="#fff"/><g fill="${color}">${d}${ojo(m, m)}${ojo(m + n - 7, m)}${ojo(m, m + n - 7)}</g>` +
+        `<rect x="${cx - h}" y="${cx - h}" width="${h * 2}" height="${h * 2}" rx="${h * .6}" fill="#fff"/>` +
+        `<path transform="translate(${cx} ${cx + .25}) scale(${h * .072})" fill="#b04870" d="M0 6.5C-1.2 5.4-7 1.6-7-2.6-7-5.6-4.1-7.2-2-5.8-1.1-5.2-.4-4.3 0-3.6.4-4.3 1.1-5.2 2-5.8 4.1-7.2 7-5.6 7-2.6 7 1.6 1.2 5.4 0 6.5Z"/></svg>`;
+    }catch(e){ return ''; }
+  }
+  const baseTienda = ($('link[rel=canonical]') || {}).href || location.origin + '/';
+  $$('[data-qr]').forEach(el => {
+    const src = el.dataset.qr;
+    const destino = 'waQr' in el.dataset ? wa(`Hola Araceli 🌸\nOrigen: ${src}`) : baseTienda + '?src=' + src + (el.dataset.ancla || '');
+    const svg = qrBonito(destino, el.classList.contains('qr-claro') ? '#5b1a43' : '#2a0f22');
+    if (svg){ el.querySelector('.qr-img').innerHTML = svg; el.hidden = false; }
+  });
+
   const caja = $('#test'), intro = caja.innerHTML;
   $('#almasMini').innerHTML = Object.values(P.ALMAS).map(a => `<span>${a.emoji} ${a.nombre.replace('Alma ','')}</span>`).join('');
   let resp = [], paso = 0;
