@@ -87,6 +87,7 @@ def ventana_fin(x0):
     A(guirnalda(x0,x0+430,226,40,105,1.05,True))
     A(f'<path d="M{x0-10} 606 Q{x0+10} 588 {x0+70} 594 T{x0+210} 590 T{x0+350} 594 T{x0+440} 604 L{x0+440} 620 L{x0-10} 620Z" fill="#fbfdff"/><rect x="{x0-12}" y="608" width="454" height="16" fill="#f4f1ea"/>')
 ventana(70)
+A('<rect x="90" y="238" width="390" height="352" fill="#a9b8ca" opacity=".75"/><circle cx="285" cy="440" r="170" fill="url(#luz)"/>')
 A('<ellipse cx="285" cy="588" rx="120" ry="16" fill="#c9cfd8"/>')
 idx_perro=len(o)
 ventana_fin(70)
@@ -144,22 +145,24 @@ A('<path d="M124 594 q50 -14 100 -4 t110 -3 t122 5 v8 h-332Z" fill="#fbfdff"/>')
 for x,y in [(140,700),(440,700),(140,940),(440,940)]: A(f'<rect x="{x-5}" y="{y-12}" width="10" height="24" rx="3" fill="#222"/>')
 # Peluche: toy poodle color champaña con collar rojo
 def poodle(x,y,k=1.5):
-    c1,c2,c3='#f1d2ad','#e2b88a','#fbe7cf'
+    c1,c2,c3='#fdfcf9','#e6e1d8','#ffffff'; cafe='#8b5a36'
     g=f'<g transform="translate({x} {y}) scale({k})">'
     g+=f'<ellipse cx="0" cy="4" rx="62" ry="10" fill="#000" opacity=".18"/>'
-    for cx,cy,r in [(46,-78,16),(40,-92,14)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c2}"/>'
+    for cx,cy,r in [(46,-78,16),(40,-92,14)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{cafe}"/>'
     g+=f'<path d="M28 -64 q14 -12 14 -22" stroke="{c2}" stroke-width="7" fill="none"/>'
     for cx,cy,r in [(10,-40,34),(-12,-52,30),(18,-66,26),(-4,-24,28),(24,-24,24)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c2}"/>'
+    g+=f'<ellipse cx="24" cy="-50" rx="16" ry="20" fill="{cafe}" opacity=".9"/>'
     for cx,cy,r in [(-6,-46,28),(10,-30,24),(-20,-30,20)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c1}"/>'
     for lx in (-22,2):
         g+=f'<rect x="{lx}" y="-34" width="12" height="30" rx="6" fill="{c1}"/><circle cx="{lx+6}" cy="-4" r="11" fill="{c3}"/>'
     g+=f'<path d="M-30 -78 q22 12 44 0 l-2 10 q-20 10 -40 0Z" fill="#d11c31"/><circle cx="-8" cy="-66" r="5" fill="#f2c14e" stroke="#a8782a" stroke-width="1.5"/>'
-    g+=f'<ellipse cx="-36" cy="-96" rx="15" ry="28" fill="{c2}"/><ellipse cx="22" cy="-96" rx="15" ry="28" fill="{c2}"/>'
-    for cx,cy,r in [(-36,-74,10),(22,-74,10)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c2}"/>'
+    g+=f'<ellipse cx="-36" cy="-96" rx="15" ry="28" fill="{cafe}"/><ellipse cx="22" cy="-96" rx="15" ry="28" fill="{cafe}"/>'
+    for cx,cy,r in [(-36,-74,10),(22,-74,10)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{cafe}"/>'
     g+=f'<circle cx="-7" cy="-108" r="30" fill="{c1}"/>'
     for cx,cy,r in [(-7,-140,20),(-22,-134,14),(8,-134,14)]: g+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c3}"/>'
     g+=f'<ellipse cx="-7" cy="-92" rx="16" ry="12" fill="{c3}"/><ellipse cx="-7" cy="-98" rx="5.5" ry="4.5" fill="#2a1a14"/>'
     g+=f'<path d="M-7 -93 q-5 6 -9 3 M-7 -93 q5 6 9 3" stroke="#2a1a14" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-10 -86 q3 7 6 0Z" fill="#e98a9a"/>'
+    g+=f'<ellipse cx="5" cy="-113" rx="12" ry="11" fill="{cafe}" opacity=".85"/>'
     for ex in (-19,5): g+=f'<circle cx="{ex}" cy="-112" r="5.2" fill="#2a1a14"/><circle cx="{ex+1.8}" cy="-114" r="1.7" fill="#fff"/>'
     g+=f'<circle cx="-24" cy="-100" r="5" fill="#f3a6b0" opacity=".5"/><circle cx="10" cy="-100" r="5" fill="#f3a6b0" opacity=".5"/>'
     return g+'</g>'
