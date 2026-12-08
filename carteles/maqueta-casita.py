@@ -1,6 +1,8 @@
 import random, math
 random.seed(4)
-W,H=1600,1200
+W,H0=1600,1200
+T=420
+H=H0+T
 o=[];A=o.append
 cols=['#ffd23f','#35d07f','#3fa9f5','#ff5a6e','#ffffff','#ff9de2']
 def foco(x,y,c,ang=0,s=1):
@@ -33,15 +35,44 @@ A('<defs>'
   '<filter id="bl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="6"/></filter><filter id="bl1"><feGaussianBlur stdDeviation="1.2"/></filter><filter id="bl3"><feGaussianBlur stdDeviation="30"/></filter>'
   '<pattern id="celos" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="34" height="34" fill="#6d5f53"/><rect width="9" height="34" fill="#f4f1ea"/><rect width="34" height="9" fill="#f4f1ea"/></pattern>'
   '</defs>')
-A(f'<rect width="{W}" height="{H}" fill="url(#cielo)"/><rect y="150" width="{W}" height="900" fill="url(#pared)"/>')
+A(f'<rect width="{W}" height="{H}" fill="url(#cielo)"/>')
+# estrellitas en el cielo
+for _ in range(40): A(f'<circle cx="{random.uniform(0,W):.0f}" cy="{random.uniform(0,T):.0f}" r="{random.choice([1,1.5,2])}" fill="#fff" opacity="{random.uniform(.4,.9):.2f}"/>')
+# torre con campanario y aguja (tipo iglesia)
+A('<rect x="745" y="118" width="110" height="160" fill="url(#pared)"/>')
+for y in range(126,278,22): A(f'<rect x="745" y="{y}" width="110" height="3" fill="#a3b4c4"/>')
+A('<path d="M772 230 v-52 a28 28 0 0 1 56 0 v52Z" fill="#26324d"/><path d="M786 196 q14 -26 28 0 l4 14 h-36Z" fill="url(#oro)"/><circle cx="800" cy="214" r="5" fill="#a8782a"/>')
+A('<rect x="738" y="110" width="124" height="14" rx="3" fill="#f4f1ea"/>')
+A('<path d="M732 114 L800 22 L868 114Z" fill="#3b3438"/><path d="M800 22 L868 114 L842 114Z" fill="#000" opacity=".2"/>')
+A('<path d="M800 26 L738 110" stroke="#fbfdff" stroke-width="7" stroke-linecap="round"/><path d="M800 26 L862 110" stroke="#fbfdff" stroke-width="5" stroke-linecap="round" opacity=".9"/>')
+A('<circle cx="800" cy="24" r="34" fill="#ffe27a" opacity=".45" filter="url(#bl)"/><path d="M800 -2 l7.6 15.4 17 2.5 -12.3 12 2.9 16.9 -15.2-8 -15.2 8 2.9-16.9 -12.3-12 17-2.5Z" fill="#ffd23f" stroke="#e2a93f" stroke-width="2" transform="translate(0 6)"/>')
+# frontón: pared triangular con ventana redonda
+A(f'<path d="M-20 {T+50} L800 228 L1620 {T+50}Z" fill="url(#pared)"/><rect y="{T+40}" width="{W}" height="130" fill="url(#pared)"/>')
+for y in range(250,T+150,30):
+    w=min(830,(y-228)/(T+50-228)*820)
+    A(f'<rect x="{800-w:.0f}" y="{y}" width="{2*w:.0f}" height="3" fill="#a3b4c4"/>')
+A('<circle cx="800" cy="330" r="56" fill="#f7f4ee" filter="url(#sombra)"/><circle cx="800" cy="330" r="44" fill="#26324d"/><circle cx="800" cy="330" r="44" fill="url(#luz)" opacity=".5"/>')
+A('<circle cx="800" cy="330" r="30" fill="none" stroke="#1f6a3c" stroke-width="14"/><circle cx="800" cy="330" r="30" fill="none" stroke="#2f8a4f" stroke-width="5" stroke-dasharray="3 6"/>')
+for k in range(8): a=k*math.pi/4; A(f'<circle cx="{800+30*math.cos(a):.0f}" cy="{330+30*math.sin(a):.0f}" r="4.5" fill="#d11c31"/>')
+A('<path d="M786 352 l-12 18 M814 352 l12 18" stroke="#d11c31" stroke-width="6" stroke-linecap="round"/><path d="M800 356 l-16 -10 v20Z M800 356 l16 -10 v20Z" fill="#d11c31"/>')
+# aleros del techo con nieve y luces
+A(f'<path d="M-30 {T+58} L800 220 L1630 {T+58}" stroke="#3b3438" stroke-width="40" fill="none" stroke-linejoin="round"/>')
+A(f'<path d="M-30 {T+40} L800 200 L1630 {T+40}" stroke="#fbfdff" stroke-width="14" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')
+for i in range(1,34):
+    t=i/34
+    for lado in (-1,1):
+        x=800+lado*830*t; y=232+(T+58-220)*t
+        A(foco(x,y+12,cols[(i+(lado>0)*3)%6],-lado*12,.9))
+A(f'<g transform="translate(0 {T})">')
+A(f'<rect y="150" width="{W}" height="900" fill="url(#pared)"/>')
 for y in range(178,1040,30): A(f'<rect y="{y}" width="{W}" height="3" fill="#a3b4c4"/><rect y="{y+3}" width="{W}" height="2" fill="#e3ebf2" opacity=".6"/>')
-A('<path d="M-20 40 L1620 40 L1620 150 L-20 150Z" fill="#3b3438"/>')
-A('<path d="M-20 34 Q200 10 420 30 T860 26 T1300 30 T1620 24 L1620 70 Q1400 86 1200 70 T800 76 T400 70 T-20 74Z" fill="#fbfdff"/><rect x="-20" y="140" width="1640" height="22" fill="#f4f1ea"/>')
+
+A('<rect x="-20" y="140" width="1640" height="22" fill="#f4f1ea"/>')
 for x in range(30,1600,70): A(f'<path d="M{x} 160 l6 0 l-3 {random.randint(14,34)}Z" fill="#e8f4ff" opacity=".9"/>')
 A(guirnalda(0,1600,166,30,80,1,False))
 # ventana grande con el árbol
 A('<rect x="70" y="218" width="420" height="392" rx="6" fill="#f7f4ee" filter="url(#sombra)"/><rect x="90" y="238" width="380" height="352" fill="url(#vidrio)"/><circle cx="280" cy="420" r="220" fill="url(#luz)"/>')
-A('<rect x="168" y="250" width="224" height="290" rx="4" fill="url(#oro)" filter="url(#sombra)"/><image href="cartel-navidad-arbol.png" x="175" y="257" width="210" height="272"/>')
+A('<rect x="153" y="255" width="254" height="334" rx="4" fill="url(#oro)" filter="url(#sombra)"/><image href="cartel-navidad-arbol-18x24.png" x="160" y="262" width="240" height="320"/>')
 A('<path d="M110 258 L220 258 L130 580 L90 580Z" fill="#fff" opacity=".08"/>')
 A(guirnalda(70,490,226,40,105,1.05,True))
 A('<path d="M60 606 Q80 588 140 594 T280 590 T420 594 T500 604 L500 620 L60 620Z" fill="#fbfdff"/><rect x="58" y="608" width="444" height="16" fill="#f4f1ea"/>')
@@ -112,6 +143,7 @@ for cx,cy,k in [(90,1120,1),(230,1135,.8),(760,1130,.85)]:
     for dx,dy,r in [(-50,-6,30),(0,-30,38),(46,-8,30)]: A(f'<ellipse cx="{cx+dx*k:.0f}" cy="{cy+dy*k:.0f}" rx="{r*k:.0f}" ry="{r*k*.55:.0f}" fill="#fbfdff"/>')
     for dx,dy in [(-30,18),(20,8),(40,30),(-6,34)]:
         c=random.choice(cols); A(f'<circle cx="{cx+dx*k:.0f}" cy="{cy+dy*k:.0f}" r="10" fill="{c}" opacity=".45" filter="url(#bl)"/><circle cx="{cx+dx*k:.0f}" cy="{cy+dy*k:.0f}" r="5" fill="{c}"/>')
+A('</g>')
 # nieve cayendo
 for _ in range(280):
     r=random.choice([1.6,2.2,2.8,3.4,4.2,5.5]); x=random.uniform(0,W); y=random.uniform(0,H)
