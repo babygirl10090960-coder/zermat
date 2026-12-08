@@ -68,7 +68,23 @@ for k in range(8): a=k*math.pi/4; A(f'<circle cx="{800+30*math.cos(a):.0f}" cy="
 A('<path d="M786 352 l-12 18 M814 352 l12 18" stroke="#d11c31" stroke-width="6" stroke-linecap="round"/><path d="M800 356 l-16 -10 v20Z M800 356 l16 -10 v20Z" fill="#d11c31"/>')
 # aleros del techo con nieve y luces
 A(f'<path d="M-30 {T+58} L800 220 L1630 {T+58}" stroke="#3b3438" stroke-width="40" fill="none" stroke-linejoin="round"/>')
-A(f'<path d="M-30 {T+40} L800 200 L1630 {T+40}" stroke="#fbfdff" stroke-width="14" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')
+# nieve gruesa sobre el techo
+for lado in (-1,1):
+    x0,y0,x1,y1=800,200,800+lado*840,T+40
+    n=26; top=[];
+    for i in range(n+1):
+        t=i/n; x=x0+(x1-x0)*t; y=y0+(y1-y0)*t
+        top.append((x,y-(4+26*min(1,t*3))*random.uniform(.75,1.2)))
+    d=f'M{x0} {y0+14} L{x1} {y1+14} L{top[-1][0]:.0f} {top[-1][1]:.0f} '
+    for (xa,ya),(xb,yb) in zip(reversed(top[1:]),reversed(top[:-1])):
+        d+=f'Q{(xa+xb)/2:.0f} {min(ya,yb)-min(12,abs(xa-800)/25):.0f} {xb:.0f} {yb:.0f} '
+    A(f'<path d="{d}Z" fill="#fbfdff"/><path d="{d}Z" fill="none" stroke="#dfe8f3" stroke-width="2"/>')
+    for i in range(1,n):
+        t=i/n; x=x0+(x1-x0)*t; y=y0+(y1-y0)*t+34
+        if random.random()<.7: A(f'<path d="M{x-4:.0f} {y:.0f} l8 0 l-4 {random.randint(14,36)}Z" fill="#e8f4ff" opacity=".95"/>')
+A('<path d="M786 46 Q800 20 814 46 Q800 56 786 46Z" fill="#fbfdff"/>')
+A('<ellipse cx="800" cy="112" rx="70" ry="9" fill="#fbfdff"/>')
+
 for i in range(1,34):
     t=i/34
     for lado in (-1,1):
@@ -139,6 +155,16 @@ for x in (615,941):
     for k in range(9):
         yy=590+k*48; c=cols[k%6]; A(f'<circle cx="{x+(8 if k%2 else 36)}" cy="{yy}" r="14" fill="{c}" opacity=".45" filter="url(#bl)"/><circle cx="{x+(8 if k%2 else 36)}" cy="{yy}" r="6" fill="{c}"/>')
     A(f'<path d="M{x+4} 600 l-14 -12 v24Z M{x+40} 600 l14 -12 v24Z" fill="#d11c31"/><circle cx="{x+22}" cy="600" r="8" fill="#b5162a"/>')
+# letrero Zermat Internacional en el barandal derecho
+A('<ellipse cx="1300" cy="800" rx="260" ry="190" fill="#fff3c8" opacity=".3" filter="url(#bl3)"/>')
+A('<g filter="url(#sombra)"><rect x="1080" y="672" width="440" height="250" rx="14" fill="url(#oro)"/><rect x="1090" y="682" width="420" height="230" rx="10" fill="#14285a"/></g>')
+A('<rect x="1102" y="694" width="396" height="206" rx="7" fill="none" stroke="#e2b13f" stroke-width="2" opacity=".8"/>')
+A('<text x="1300" y="778" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="70" letter-spacing="6" fill="#f6dc93">ZERMAT</text>')
+A('<text x="1300" y="818" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="700" font-size="22" letter-spacing="9" fill="#ffffff">INTERNACIONAL</text>')
+A('<path d="M1180 842 h240" stroke="#e2b13f" stroke-width="1.5" opacity=".7"/>')
+A('<text x="1300" y="874" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-size="17" fill="#d9e2f2">Distribuidora independiente · Araceli Urquiza</text>')
+A('<path d="M1076 676 q60 -16 120 -6 t130 -4 t198 6 v10 h-448Z" fill="#fbfdff"/>')
+for x,y in [(1092,740),(1508,740),(1092,860),(1508,860)]: A(f'<rect x="{x-5}" y="{y-12}" width="10" height="24" rx="3" fill="#222"/>')
 # cartel grande del árbol en el barandal izquierdo
 A('<ellipse cx="300" cy="820" rx="240" ry="260" fill="#fff3c8" opacity=".3" filter="url(#bl3)"/>')
 A('<g filter="url(#sombra)"><rect x="128" y="592" width="324" height="430" rx="8" fill="url(#oro)"/><rect x="136" y="600" width="308" height="414" rx="5" fill="#fffaf0"/></g>')
